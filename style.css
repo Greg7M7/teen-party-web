@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     --beach-photo: url('./image_3cde5dc4.jpg');
     /* Color Palette */
     --accent-coral: #FF5733;
@@ -1277,5 +1277,144 @@ a {
         display: inline-block;
         padding: 4px 0;
         margin-bottom: 12px;
+    }
+}/* =========================================
+   PINNED NAV + TILE SCROLL + MOBILE RESPONSIVE POLISH
+   ========================================= */
+body.invite-open,
+body.invite-open html {
+    height: 100dvh;
+    overflow: hidden;
+    padding-bottom: 0 !important;
+}
+
+.invite-stage.is-visible {
+    display: flex;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+}
+
+.invite-stage .top-glass-bar,
+.invite-stage .circle-nav {
+    flex-shrink: 0;
+}
+
+.invite-stage .dashboard-shell {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.invite-stage .pass-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    padding-bottom: 56px;
+}
+
+/* Make Scroll For More interactive & able to scroll active tile */
+.mobile-scroll-badge {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    user-select: none;
+    -webkit-user-select: none;
+    bottom: max(14px, env(safe-area-inset-bottom, 0px)) !important;
+}
+
+@media (min-width: 769px) {
+    .mobile-scroll-badge {
+        display: inline-flex !important;
+        left: auto !important;
+        right: 36px;
+        transform: translateY(6px);
+    }
+    .mobile-scroll-badge.is-visible {
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .invite-stage .circle-nav {
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px 6px !important;
+        padding: 2px 4px 6px !important;
+        margin-bottom: 8px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .invite-stage .circle-nav .circle-btn {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .invite-stage .circle-nav .circle-btn svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    .invite-stage .circle-nav .circle-label {
+        font-size: 0.7rem !important;
+        line-height: 1.15 !important;
+        margin-top: 3px !important;
+    }
+
+    .invite-stage .pass-card {
+        margin-top: 0 !important;
+        padding: 14px 14px 68px !important;
+        max-height: none !important;
+    }
+
+    /* Separate mobile font scale from desktop font scale so large type never crowds mobile */
+    .poster-title,
+    .section-heading {
+        font-size: 1.38rem !important;
+        line-height: 1.12 !important;
+    }
+
+    .price-amount {
+        font-size: 1.45rem !important;
+    }
+
+    .poster-tagline,
+    .detail-desc,
+    .rules-list-clean,
+    .stub-timeplan-table {
+        font-size: 0.84rem !important;
+        line-height: 1.45 !important;
+    }
+
+    .gate-caption,
+    .info-sub,
+    .map-bar {
+        font-size: 0.74rem !important;
+    }
+
+    /* Clean, well-proportioned mobile buttons */
+    .enter-pass-btn,
+    .buy-button,
+    .verify-ticket-payment-btn,
+    .btn-pill,
+    .btn-role-primary,
+    .btn-role-secondary,
+    .btn-guide-mini,
+    .btn-back-link,
+    .glass-home-btn {
+        min-height: 42px !important;
+        padding: 10px 14px !important;
+        font-size: 0.72rem !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.05em !important;
+        max-width: 100%;
     }
 }

@@ -1,0 +1,629 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Ticket Payment · Teen Party</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .invite-stage { display: block !important; opacity: 1 !important; visibility: visible !important; }
+    .back-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.24));
+      background: var(--glass-base, rgba(20, 14, 12, 0.68));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text-primary, #ffffff);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .back-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .verify-shell { width: 100%; max-width: 640px; margin: 72px auto 36px; padding: 0 16px; }
+    .verify-card {
+      background: var(--glass-base, rgba(18, 12, 10, 0.78));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.16));
+      box-shadow: var(--pass-shadow, 0 20px 50px rgba(0, 0, 0, 0.45)), inset 0 1px 0 var(--rim-light, rgba(255, 255, 255, 0.12));
+      border-radius: 24px;
+      padding: 24px 20px;
+    }
+    .verify-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-coral-hover, #ff7b54);
+      margin-bottom: 6px;
+    }
+    .verify-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.5rem, 5vw, 2.05rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.06;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-sand-muted, #d6bea2);
+      margin-bottom: 6px;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(12, 8, 7, 0.72);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      padding: 12px 14px;
+      outline: none;
+    }
+    .form-textarea { min-height: 104px; resize: vertical; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; }
+    .upload-dropzone {
+      border: 1px dashed rgba(255, 214, 153, 0.55);
+      border-radius: 16px;
+      padding: 16px 14px;
+      background: rgba(12, 8, 7, 0.62);
+      text-align: center;
+    }
+    .upload-dropzone input[type="file"] { width: 100%; color: #f5dec3; font-size: 0.86rem; }
+    .slip-preview-wrap { margin-top: 12px; display: none; }
+    .slip-preview-wrap img { max-width: 100%; max-height: 220px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.22); }
+    .verify-action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 16px;
+      padding: 14px 20px;
+      border: 1px solid rgba(255, 214, 153, 0.65);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f6b26b 0%, #e08b3e 100%);
+      color: #1c1008;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(224, 139, 62, 0.28);
+    }
+    .verify-action-btn:disabled { opacity: 0.65; cursor: wait; }
+    .error-msg { margin-top: 10px; color: #fca5a5; font-size: 0.84rem; min-height: 18px; }
+  </style>
+<style id="mobileTileScrollPolish">
+html, body {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  min-height: 100dvh;
+  height: auto !important;
+}
+
+.verify-shell,
+.verify-card,
+main,
+section {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.ig-verifier-notice {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 180, 105, 0.12);
+  border: 1px solid rgba(255, 214, 153, 0.42);
+  color: #fff3e0;
+  font-size: clamp(0.76rem, 3.2vw, 0.86rem);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.ig-verifier-notice strong {
+  color: #ffd699;
+}
+
+.ig-verifier-notice a {
+  color: #ffd699;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: max(48px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .verify-shell {
+    margin: 60px auto 28px !important;
+    padding: 0 12px !important;
+  }
+
+  .verify-card {
+    padding: 18px 14px 24px !important;
+  }
+
+  .verify-title {
+    font-size: clamp(1.25rem, 5.2vw, 1.65rem) !important;
+    margin-bottom: 14px !important;
+  }
+
+  .form-label {
+    font-size: clamp(0.68rem, 2.9vw, 0.75rem) !important;
+    line-height: 1.3 !important;
+  }
+
+  .form-input,
+  .form-textarea,
+  .upload-dropzone input[type="file"] {
+    font-size: clamp(0.78rem, 3.3vw, 0.88rem) !important;
+  }
+
+  .verify-action-btn,
+  .back-btn,
+  .btn-pill,
+  .btn-role-primary,
+  .btn-role-secondary,
+  .btn-guide-mini,
+  .btn-back-link {
+    min-height: 42px !important;
+    height: auto !important;
+    padding: 10px 12px !important;
+    font-size: clamp(0.68rem, 2.9vw, 0.78rem) !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.03em !important;
+    white-space: normal !important;
+    text-align: center !important;
+    word-break: break-word;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 400px) {
+  .verify-action-btn,
+  .back-btn,
+  .btn-pill,
+  .btn-role-primary,
+  .btn-role-secondary,
+  .btn-guide-mini,
+  .btn-back-link {
+    padding: 9px 10px !important;
+    font-size: 0.65rem !important;
+    letter-spacing: 0.02em !important;
+  }
+}
+</style>
+<style id="pendingAdaptiveFontFix">
+html,
+body {
+  height: auto !important;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.detail-line {
+  font-size: clamp(0.78rem, 3vw, 0.9rem);
+  line-height: 1.38;
+}
+
+@media (max-width: 600px) {
+  .pass-title,
+  #pageHeading {
+    font-size: clamp(1.15rem, 4.6vw, 1.5rem);
+    line-height: 1.15;
+  }
+
+  .btn-pill,
+  .btn-role-primary,
+  .btn-role-secondary,
+  .btn-back-link {
+    font-size: clamp(0.72rem, 2.9vw, 0.82rem);
+    line-height: 1.25;
+  }
+}
+</style>
+<style id="universalResponsiveFontScale">
+:root {
+  --tp-font-body: clamp(0.875rem, 0.25vw + 0.82rem, 1rem);
+  --tp-font-small: clamp(0.75rem, 0.2vw + 0.7rem, 0.875rem);
+  --tp-font-label: clamp(0.6875rem, 0.18vw + 0.65rem, 0.8rem);
+  --tp-font-heading: clamp(1.25rem, 1.4vw + 0.95rem, 2rem);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --tp-font-body: clamp(0.8125rem, 3.2vw, 0.95rem);
+    --tp-font-small: clamp(0.71875rem, 2.8vw, 0.84rem);
+    --tp-font-label: clamp(0.65rem, 2.5vw, 0.76rem);
+    --tp-font-heading: clamp(1.1875rem, 5vw, 1.65rem);
+  }
+}
+
+body {
+  font-size: var(--tp-font-body);
+}
+</style>
+<style id="fastMobileBackgroundStyle">
+.beach-backdrop,
+.intro-fallback-bg {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: layout style paint;
+}
+
+@media (max-width: 768px) {
+  .pass-card,
+  .ticket-glass-card,
+  .status-card,
+  .verify-card,
+  .detail-card,
+  .pass-stub,
+  .circle-nav,
+  .circle-btn,
+  .glass-home-btn {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .pass-card,
+  .ticket-glass-card,
+  .status-card,
+  .verify-card {
+    background: rgba(18, 12, 10, 0.9) !important;
+  }
+
+  .detail-card,
+  .pass-stub {
+    background: rgba(24, 16, 14, 0.88) !important;
+  }
+}
+</style>
+<link rel="preload" id="beachHeroPreload" as="image" href="./image_3cde5dc4.jpg" fetchpriority="high">
+</head>
+<body>
+  <div class="beach-backdrop"></div>
+  <a href="index.html" id="backToPrevBtn" class="back-btn">← BACK</a>
+
+  <main class="verify-shell">
+    <section class="verify-card" aria-label="Verify Ticket Payment">
+      <div class="verify-kicker">Dynasty Beach Pass</div>
+      <h1 class="verify-title">Verify Ticket Payment</h1>
+
+      <div id="igVerifierNotice" class="ig-verifier-notice" role="note" aria-label="Instagram Verifiers Notice">
+  <strong>IG Verifiers Notice:</strong> Your verification request is reviewed by our Instagram verifiers (<a href="https://www.instagram.com/direct/t/17843332602618123" target="_blank" rel="noopener noreferrer">@lexnex7470</a>). Ensure your Reference Number, payment SMS message, and optional slip image match before submitting.
+</div>
+<script id="igVerifierNoticeInit">
+(function () {
+  function ensureIgNoticeOnLoad() {
+    var card = document.querySelector(".verify-card");
+    if (!card) return;
+    var existing = document.getElementById("igVerifierNotice");
+    if (existing) {
+      existing.style.display = "block";
+      return;
+    }
+    var title = card.querySelector(".verify-title");
+    var div = document.createElement("div");
+    div.id = "igVerifierNotice";
+    div.className = "ig-verifier-notice";
+    div.setAttribute("role", "note");
+    div.innerHTML = '<strong>IG Verifiers Notice:</strong> Your verification request is reviewed by our Instagram verifiers (<a href="https://www.instagram.com/direct/t/17843332602618123" target="_blank" rel="noopener noreferrer">@lexnex7470</a>). Ensure your Reference Number, payment SMS message, and optional slip image match before submitting.';
+    if (title && title.nextSibling) {
+      card.insertBefore(div, title.nextSibling);
+    } else {
+      card.insertBefore(div, card.firstChild);
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureIgNoticeOnLoad);
+  } else {
+    ensureIgNoticeOnLoad();
+  }
+  window.addEventListener("load", ensureIgNoticeOnLoad);
+})();
+</script>
+      <form id="unifiedVerifyForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="verifyRef">Reference Number</label>
+          <input id="verifyRef" class="form-input" type="text" placeholder="Enter reference_code" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="verifySms">Paste Transaction Message from Provider</label>
+          <textarea id="verifySms" class="form-textarea" placeholder="Paste mobile money transaction SMS..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="verifySlipFile">Upload Saved Payment Slip Image from Gallery (Optional)</label>
+          <div class="upload-dropzone">
+            <input id="verifySlipFile" type="file" accept="image/*" />
+            <div id="uploadPreviewWrap" class="slip-preview-wrap">
+              <img id="uploadPreviewImg" alt="Saved payment slip preview" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="verifySubmitBtn" class="verify-action-btn">VERIFY TICKET PAYMENT</button>
+        <div id="verifyError" class="error-msg" role="alert"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const SUPABASE_URL = "https://iehnsrwgnhkmhlraglcf.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_9H_FDwbKNv8nzmwQNdnzmw_0WKuJAwB";
+      const SLIP_BUCKET = "payment-slips";
+
+      document.getElementById("backToPrevBtn").addEventListener("click", function (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        try {
+          if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
+            var refUrl = new URL(document.referrer);
+            if (refUrl.pathname !== window.location.pathname && window.history.length > 1) {
+              window.history.back();
+              return;
+            }
+            if (refUrl.pathname !== window.location.pathname) {
+              window.location.href = refUrl.href;
+              return;
+            }
+          }
+        } catch (_e) {}
+        try {
+          sessionStorage.setItem("teenPartyStage", "invite");
+          sessionStorage.setItem("teenPartyView", "ticket");
+        } catch (_e) {}
+        window.location.href = "./?stage=invite&view=ticket";
+      });
+
+      let uploadedFile = null;
+      let uploadedDataUrl = "";
+      let uploadedFileName = "";
+      const slipFileInput = document.getElementById("verifySlipFile");
+      slipFileInput.addEventListener("change", function () {
+        const f = slipFileInput.files && slipFileInput.files[0];
+        if (!f) {
+          uploadedFile = null;
+          uploadedDataUrl = "";
+          uploadedFileName = "";
+          document.getElementById("uploadPreviewWrap").style.display = "none";
+          return;
+        }
+        uploadedFile = f;
+        uploadedFileName = f.name;
+        const reader = new FileReader();
+        reader.onload = function () {
+          uploadedDataUrl = typeof reader.result === "string" ? reader.result : "";
+          document.getElementById("uploadPreviewImg").src = uploadedDataUrl;
+          document.getElementById("uploadPreviewWrap").style.display = "block";
+        };
+        reader.readAsDataURL(f);
+      });
+
+      async function uploadSlipToStorage(refCode, fileObj) {
+        const MAX_SLIP_BYTES = 6 * 1024 * 1024;
+        if (fileObj && fileObj.size > MAX_SLIP_BYTES) {
+          throw new Error("Payment slip image must be 6 MB or smaller.");
+        }
+        const safeRef = refCode.replace(/[^A-Za-z0-9_-]/g, "_");
+        const safeName = (fileObj.name || "slip.png").replace(/[^A-Za-z0-9._-]/g, "_");
+        const objectPath = safeRef + "/" + Date.now() + "-" + safeName;
+        const uploadUrl = SUPABASE_URL + "/storage/v1/object/" + SLIP_BUCKET + "/" + encodeURIComponent(objectPath).replace(/%2F/g, "/");
+
+        const res = await fetch(uploadUrl, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+            "Content-Type": fileObj.type || "application/octet-stream",
+            "x-upsert": "true"
+          },
+          body: fileObj
+        });
+
+        if (!res.ok) {
+          const errText = await res.text().catch(function () { return ""; });
+          throw new Error("Slip upload failed (" + res.status + "): " + errText);
+        }
+
+        return SUPABASE_URL + "/storage/v1/object/public/" + SLIP_BUCKET + "/" + encodeURIComponent(objectPath).replace(/%2F/g, "/");
+      }
+
+      function goToStatus(payload) {
+        try {
+          localStorage.setItem("latest_ticket_verification", JSON.stringify(payload));
+        } catch (_e) {}
+        const qp = new URLSearchParams();
+        qp.set("ref", payload.reference_code || "");
+        if (payload.sms_message) qp.set("sms", payload.sms_message);
+        if (payload.slip_url) qp.set("slip", payload.slip_url);
+        window.location.href = "verification-status.html?" + qp.toString();
+      }
+
+      document.getElementById("unifiedVerifyForm").addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        const err = document.getElementById("verifyError");
+        const btn = document.getElementById("verifySubmitBtn");
+        const reference_code = document.getElementById("verifyRef").value.trim();
+        const sms_message = document.getElementById("verifySms").value.trim();
+
+        if (!reference_code) {
+          err.textContent = "Enter your Reference Number.";
+          return;
+        }
+        const MAX_SLIP_BYTES = 6 * 1024 * 1024;
+        if (uploadedFile && uploadedFile.size > MAX_SLIP_BYTES) {
+          err.textContent = "Payment slip image must be 6 MB or smaller.";
+          return;
+        }
+        if (!sms_message && !uploadedFile) {
+          err.textContent = "Paste the Transaction Message from Provider or upload a Payment Slip Image.";
+          return;
+        }
+
+        err.textContent = "";
+        btn.disabled = true;
+        btn.textContent = uploadedFile ? "UPLOADING SLIP..." : "PREPARING VERIFICATION...";
+
+        try {
+          let slipUrl = "";
+          if (uploadedFile) {
+            slipUrl = await uploadSlipToStorage(reference_code, uploadedFile);
+          }
+          goToStatus({
+            method: uploadedFile ? "UNIFIED_WITH_SLIP" : "UNIFIED",
+            reference_code: reference_code,
+            sms_message: sms_message,
+            slip_url: slipUrl,
+            proof_name: uploadedFileName || "None",
+            proof_data_url: uploadedDataUrl || "",
+            submitted_at: new Date().toISOString()
+          });
+        } catch (uploadErr) {
+          err.textContent = uploadErr && uploadErr.message ? uploadErr.message : "Could not upload payment slip image.";
+          btn.disabled = false;
+          btn.textContent = "VERIFY TICKET PAYMENT";
+        }
+      });
+    })();
+  </script>
+<script id="fastPageLoadHelper">
+(function () {
+  var prefetched = Object.create(null);
+
+  function addDnsPrefetch(originUrl) {
+    try {
+      var u = new URL(originUrl, window.location.href);
+      var key = u.origin;
+      if (!key || document.querySelector('link[rel="dns-prefetch"][href="' + key + '"]')) return;
+      var link = document.createElement("link");
+      link.rel = "dns-prefetch";
+      link.href = key;
+      document.head.appendChild(link);
+    } catch (_e) {}
+  }
+
+  function prefetchLocalPage(anchor) {
+    if (!anchor || !anchor.href) return;
+    if (anchor.hasAttribute("download") || (anchor.target && anchor.target !== "_self")) return;
+    var url;
+    try {
+      url = new URL(anchor.href, window.location.href);
+    } catch (_e) {
+      return;
+    }
+    if (url.origin !== window.location.origin) return;
+    if (!/\.html$/i.test(url.pathname)) return;
+    var key = url.pathname + url.search;
+    if (prefetched[key]) return;
+    prefetched[key] = true;
+
+    var link = document.createElement("link");
+    link.rel = "prefetch";
+    link.href = url.href;
+    link.as = "document";
+    document.head.appendChild(link);
+  }
+
+  function tuneMediaElements() {
+    var imgs = document.querySelectorAll("img:not([decoding])");
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].setAttribute("decoding", "async");
+    }
+    var vids = document.querySelectorAll("video:not([preload])");
+    for (var j = 0; j < vids.length; j++) {
+      vids[j].setAttribute("preload", "metadata");
+    }
+  }
+
+  function onReady() {
+    addDnsPrefetch("https://fonts.googleapis.com");
+    addDnsPrefetch("https://fonts.gstatic.com");
+    tuneMediaElements();
+
+    document.addEventListener("pointerover", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (a) prefetchLocalPage(a);
+    }, { passive: true });
+
+    document.addEventListener("touchstart", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (a) prefetchLocalPage(a);
+    }, { passive: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", onReady);
+  } else {
+    onReady();
+  }
+})();
+</script>
+<script id="tpSessionWarmHelper">
+(function () {
+  var warmed = Object.create(null);
+  function warmLink(href) {
+    if (!href || warmed[href]) return;
+    warmed[href] = true;
+    try {
+      fetch(href, { credentials: "same-origin", cache: "force-cache" }).catch(function () {});
+    } catch (_e) {}
+  }
+  function bindWarmup() {
+    document.addEventListener("pointerenter", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href$=".html"], a[href*=".html?"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, window.location.href);
+        if (u.origin === window.location.origin) warmLink(u.href);
+      } catch (_e) {}
+    }, { capture: true, passive: true });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindWarmup);
+  } else {
+    bindWarmup();
+  }
+})();
+</script>
+</body>
+</html>

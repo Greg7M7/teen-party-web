@@ -1,0 +1,760 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy Ticket  ·  Teen Party  ·  Dynasty Beach Pass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .invite-stage { display: block !important; opacity: 1 !important; visibility: visible !important; }
+    .ticket-page-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 18px auto 0;
+    }
+
+    .ticket-glass-card {
+      background: var(--glass-base);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--pass-shadow), inset 0 1px 0 var(--rim-light);
+      border-radius: 24px;
+      padding: 24px 20px;
+    }
+
+    .ticket-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-coral-hover);
+      margin-bottom: 6px;
+    }
+
+    .ticket-heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .ticket-notice {
+      background: rgba(255, 87, 51, 0.12);
+      border: 1px solid rgba(255, 107, 74, 0.34);
+      color: var(--text-sand);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      line-height: 1.48;
+      margin-bottom: 18px;
+    }
+
+    .ticket-notice strong {
+      color: var(--text-primary);
+    }
+
+    .price-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .price-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-sand-muted);
+      margin-bottom: 3px;
+    }
+
+    .price-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .rate-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 87, 51, 0.18);
+      color: #FFB4A2;
+      border: 1px solid rgba(255, 107, 74, 0.38);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-sand);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: rgba(14, 9, 8, 0.72);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-group input::placeholder {
+      color: var(--text-sand-muted);
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+      border-color: var(--accent-coral);
+      box-shadow: 0 0 0 3px rgba(255, 87, 51, 0.18);
+    }
+
+    .order-summary {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      display: grid;
+      gap: 9px;
+      font-size: 0.92rem;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-sand);
+    }
+
+    .summary-line span:last-child {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .summary-line.total {
+      border-top: 1px solid var(--glass-border);
+      padding-top: 9px;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .coral-submit-btn {
+      margin-top: 18px;
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent-coral);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(255, 87, 51, 0.34);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .coral-submit-btn:hover {
+      background: var(--accent-coral-hover);
+      transform: translateY(-1px);
+    }
+
+    .coral-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+      .flow-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 198, 130, 0.34);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f5dec3;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .flow-back-link:hover {
+      background: rgba(255, 184, 108, 0.16);
+      border-color: rgba(255, 198, 130, 0.68);
+      color: #fff6ec;
+      transform: translateY(-1px);
+    }
+  </style>
+<style id="mobileTileScrollPolish">
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 24px !important;
+  }
+  .btn-pill,
+  .btn-role-primary,
+  .btn-role-secondary,
+  .btn-guide-mini,
+  .btn-back-link {
+    min-height: 42px !important;
+    padding: 10px 14px !important;
+    font-size: 0.72rem !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.05em !important;
+  }
+}
+</style>
+<style id="pendingAdaptiveFontFix">
+.detail-line {
+  font-size: clamp(0.8rem, 1.1vw + 0.55rem, 0.96rem);
+  line-height: 1.4;
+}
+
+.ref-box .ref-value,
+#refDisplay {
+  font-size: clamp(0.95rem, 1.4vw + 0.72rem, 1.2rem);
+}
+
+@media (max-width: 600px) {
+  .pass-title,
+  #pageHeading {
+    font-size: clamp(1.25rem, 5.2vw, 1.65rem);
+    line-height: 1.12;
+  }
+
+  .detail-line {
+    font-size: clamp(0.76rem, 3.1vw, 0.88rem);
+  }
+
+  .btn-pill,
+  .btn-role-primary,
+  .btn-role-secondary,
+  .btn-back-link {
+    font-size: clamp(0.7rem, 2.9vw, 0.8rem);
+    line-height: 1.25;
+  }
+}
+</style>
+<style id="universalResponsiveFontScale">
+:root {
+  --tp-font-body: clamp(0.875rem, 0.25vw + 0.82rem, 1rem);
+  --tp-font-small: clamp(0.75rem, 0.2vw + 0.7rem, 0.875rem);
+  --tp-font-label: clamp(0.6875rem, 0.18vw + 0.65rem, 0.8rem);
+  --tp-font-heading: clamp(1.25rem, 1.4vw + 0.95rem, 2rem);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --tp-font-body: clamp(0.8125rem, 3.2vw, 0.95rem);
+    --tp-font-small: clamp(0.71875rem, 2.8vw, 0.84rem);
+    --tp-font-label: clamp(0.65rem, 2.5vw, 0.76rem);
+    --tp-font-heading: clamp(1.1875rem, 5vw, 1.65rem);
+  }
+}
+
+body {
+  font-size: var(--tp-font-body);
+}
+</style>
+<style id="reservePageFontAndScrollFix">
+html,
+body {
+  height: auto !important;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.reserve-shell,
+.pass-shell,
+.pass-card,
+.form-card {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.pass-title,
+.form-title,
+h1 {
+  font-size: clamp(1.2rem, 1.3vw + 0.9rem, 1.75rem) !important;
+  line-height: 1.15 !important;
+}
+
+.unit-price,
+.price-value,
+.current-price,
+[id*="price" i],
+[class*="price" i] {
+  font-size: clamp(1.1rem, 1.2vw + 0.85rem, 1.55rem) !important;
+  line-height: 1.2 !important;
+}
+
+@media (max-width: 600px) {
+  .pass-title,
+  .form-title,
+  h1 {
+    font-size: clamp(1.12rem, 4.4vw, 1.45rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  .unit-price,
+  .price-value,
+  .current-price,
+  [id*="price" i],
+  [class*="price" i] {
+    font-size: clamp(1.05rem, 4vw, 1.35rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  label,
+  .field-label,
+  .notice-box,
+  .pay-instruction {
+    font-size: clamp(0.75rem, 2.9vw, 0.86rem) !important;
+    line-height: 1.38 !important;
+  }
+}
+</style>
+<style id="fastMobileBackgroundStyle">
+.beach-backdrop,
+.intro-fallback-bg {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: layout style paint;
+}
+
+@media (max-width: 768px) {
+  .pass-card,
+  .ticket-glass-card,
+  .status-card,
+  .verify-card,
+  .detail-card,
+  .pass-stub,
+  .circle-nav,
+  .circle-btn,
+  .glass-home-btn {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .pass-card,
+  .ticket-glass-card,
+  .status-card,
+  .verify-card {
+    background: rgba(18, 12, 10, 0.9) !important;
+  }
+
+  .detail-card,
+  .pass-stub {
+    background: rgba(24, 16, 14, 0.88) !important;
+  }
+}
+</style>
+<link rel="preload" id="beachHeroPreload" as="image" href="./image_3cde5dc4.jpg" fetchpriority="high">
+</head>
+
+<body>
+  <div class="beach-backdrop"></div>
+
+  <div class="invite-stage">
+    <div class="top-glass-bar">
+      <span class="stage-plain-title">TEEN PARTY  ·  DYNASTY BEACH PASS</span>
+      
+        <a id="flowBackLink" href="payment-way.html" class="flow-back-link">&#8592; Back</a>
+      </div>
+
+    <main class="ticket-page-wrap">
+      <section class="ticket-glass-card" aria-label="Buy Dynasty Beach Pass">
+        <h1 class="ticket-heading">Reserve Your Pass</h1>
+
+        <div class="ticket-notice">
+          <strong>Advance Payment Notice:</strong> Early-bird passes are <strong>20,000 TSH</strong> until 5 days before December 15. Starting <strong>December 10, 2026</strong>, the ticket price automatically resets to <strong>23,000 TSH</strong>. Pay in advance to lock in the lower rate.
+        </div>
+
+        <div class="price-strip">
+          <div>
+            <div class="price-label">Current Unit Price</div>
+            <div class="price-value" id="unitPriceDisplay">20,000 TSH</div>
+          </div>
+          <div class="rate-pill" id="rateBadge">EARLY RATE · UNTIL DEC 9</div>
+        </div>
+
+        <form id="ticketForm">
+          <div id="agentModeNotice" hidden style="margin-bottom:14px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,198,130,0.45);background:rgba(246,178,107,0.12);font-size:0.84rem;line-height:1.45;"><strong>Agent Deposit Flow:</strong> Complete your pass reservation below. Self-service USSD dial/manual guide buttons will be hidden on the pass request screen.</div>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="buyerName">Full Name *</label>
+              <input id="buyerName" type="text" placeholder="e.g. Bright Mwacha" required />
+            </div>
+            <div class="field-group">
+              <label for="buyerPhone">Phone / WhatsApp *</label>
+              <input id="buyerPhone" type="tel" placeholder="e.g. 0766431212" required />
+            </div>
+            <div class="field-group">
+              <label for="ticketQty">Number of Passes</label>
+              <select id="ticketQty">
+                <option value="1">1 Pass</option>
+                <option value="2">2 Passes</option>
+                <option value="3">3 Passes</option>
+                <option value="4">4 Passes</option>
+                <option value="5">5 Passes</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="payChannel">Payment Method</label>
+              <select id="payChannel">
+                <option value="Airtel Money">Airtel Money</option>
+                <option value="M-Pesa / Lipa Namba">M-Pesa / Lipa Namba</option>
+                <option value="Mixx by Yas (Tigo Pesa)">Mixx by Yas (Tigo Pesa)</option>
+                <option value="HaloPesa">HaloPesa</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="order-summary">
+            <div class="summary-line">
+              <span>Venue &amp; Date</span>
+              <span>Dynasty Beach · 15 Dec 2026</span>
+            </div>
+            <div class="summary-line">
+              <span>Rate per pass</span>
+              <span id="summaryRate">20,000 TSH</span>
+            </div>
+            <div class="summary-line">
+              <span>Quantity</span>
+              <span id="summaryQty">1</span>
+            </div>
+            <div class="summary-line total">
+              <span>Total Due</span>
+              <span id="summaryTotal">20,000 TSH</span>
+            </div>
+          </div>
+
+          <button type="submit" class="coral-submit-btn" id="submitBtn">Generate Pass Request &amp; Payment Details</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const SUPABASE_URL = "https://iehnsrwgnhkmhlraglcf.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9H_FDwbKNv8nzmwQNdnzmw_0WKuJAwB";
+      const PAYMENT_RECEIVER_NAME = "0691307572";
+      const PRICE_RESET_DATE = new Date("2026-12-10T00:00:00+03:00");
+
+      function getCurrentUnitPrice() {
+        return new Date() >= PRICE_RESET_DATE ? 23000 : 20000;
+      }
+
+      function formatTSH(amount) {
+        return amount.toLocaleString("en-US") + " TSH";
+      }
+
+      function generateRefSuffix() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let out = "";
+        for (let i = 0; i < 4; i++) {
+          out += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return out;
+      }
+
+      function updatePricingUI() {
+        const unitPrice = getCurrentUnitPrice();
+        const qty = parseInt(document.getElementById("ticketQty").value, 10) || 1;
+        const total = unitPrice * qty;
+
+        document.getElementById("unitPriceDisplay").textContent = formatTSH(unitPrice);
+        document.getElementById("rateBadge").textContent =
+          unitPrice === 20000 ? "EARLY RATE · UNTIL DEC 9" : "STANDARD RATE · FROM DEC 10";
+        document.getElementById("summaryRate").textContent = formatTSH(unitPrice);
+        document.getElementById("summaryQty").textContent = String(qty);
+        document.getElementById("summaryTotal").textContent = formatTSH(total);
+      }
+
+      async function saveOrderToSupabase(order, signal) {
+        try {
+          const res = await fetch(SUPABASE_URL + "/rest/v1/ticket_orders", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_PUBLISHABLE_KEY,
+              "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY,
+              "Prefer": "return=minimal"
+            },
+            body: JSON.stringify({
+                  reference_code: order.reference_code,
+                  buyer_name: order.buyer_name,
+                  buyer_phone: order.buyer_phone,
+                  channel: order.channel,
+                  quantity: order.quantity,
+                  unit_price_tzs: order.unit_price_tzs,
+                  total_amount_tzs: order.total_amount_tzs,
+                  status: order.status
+                }),
+                signal: signal
+          });
+          if (!res.ok) {
+            const errText = await res.text();
+            return { ok: false, error: errText || ("HTTP " + res.status) };
+          }
+          return { ok: true };
+        } catch (err) {
+          return { ok: false, error: err && err.message ? err.message : "Network error" };
+        }
+      }
+
+      document.getElementById("ticketQty").addEventListener("change", updatePricingUI);
+      updatePricingUI();
+
+              document.getElementById("ticketForm").addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const submitBtn = document.getElementById("submitBtn");
+          if (submitBtn) submitBtn.disabled = true;
+
+          const name = (document.getElementById("buyerName").value || "").trim();
+          const phone = (document.getElementById("buyerPhone").value || "").trim();
+          const qty = parseInt(document.getElementById("ticketQty").value, 10) || 1;
+          const channel = document.getElementById("payChannel").value || "Airtel Money";
+          const unitPrice = getCurrentUnitPrice();
+          const total = unitPrice * qty;
+          const ref = "DB-15122026-" + generateRefSuffix();
+
+          const orderPayload = {
+            reference_code: ref,
+            buyer_name: name,
+            buyer_phone: phone,
+            channel: channel,
+            quantity: qty,
+            unit_price_tzs: unitPrice,
+            total_amount_tzs: total,
+            receiver_number: PAYMENT_RECEIVER_NAME,
+            status: "PENDING",
+            mode: "self",
+            payment_mode: "self",
+            db_saved: false,
+            db_error: null
+          };
+
+          try {
+            localStorage.setItem("tp_latest_pass_order", JSON.stringify(orderPayload));
+            localStorage.setItem("tp_latest_pass_ref", ref);
+            localStorage.setItem("tp_pass_order_" + ref, JSON.stringify(orderPayload));
+          } catch (_e) {}
+
+          const params = new URLSearchParams({
+            ref: ref,
+            name: name,
+            phone: phone,
+            qty: String(qty),
+            unit: String(unitPrice),
+            total: String(total),
+            channel: channel,
+            receiver: PAYMENT_RECEIVER_NAME,
+            mode: "self",
+            synced: "0"
+          });
+
+          try {
+            const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+            const timer = controller ? setTimeout(() => controller.abort(new Error("Request timed out after 8s; kept local pass slip")), 8000) : null;
+            const dbResult = await saveOrderToSupabase(orderPayload, controller ? controller.signal : undefined);
+            if (timer) clearTimeout(timer);
+
+            const updatedOrder = Object.assign({}, orderPayload, {
+              db_saved: Boolean(dbResult && dbResult.ok),
+              db_error: dbResult && !dbResult.ok ? (dbResult.error || "DB sync skipped") : null
+            });
+            params.set("synced", updatedOrder.db_saved ? "1" : "0");
+
+            try {
+              localStorage.setItem("tp_latest_pass_order", JSON.stringify(updatedOrder));
+              localStorage.setItem("tp_pass_order_" + ref, JSON.stringify(updatedOrder));
+            } catch (_e) {}
+          } catch (_err) {}
+
+          window.location.href = "pass-request.html?" + params.toString();
+        });
+      })();
+  </script>
+<script>
+  (function () {
+    var link = document.getElementById("flowBackLink");
+    if (!link) return;
+    var rawQs = window.location.search || "";
+    var cleanQs = rawQs.replace(/^\?/, "");
+    link.href = "payment-way.html" + (cleanQs ? "?" + cleanQs : "");
+  })();
+</script>
+<script id="stepBackEnforcer">
+  (function () {
+    var rawQs = window.location.search || "";
+    var cleanQs = rawQs.replace(/^\?/, "");
+    var targetHref = "payment-way.html" + (cleanQs ? "?" + cleanQs : "");
+    var nodes = document.querySelectorAll("#flowBackLink, .flow-back-link");
+    nodes.forEach(function (el) {
+      if (el.tagName === "A") {
+        el.setAttribute("href", targetHref);
+      }
+      el.addEventListener("click", function (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        window.location.href = targetHref;
+      });
+    });
+  })();
+</script>
+<script id="fastPageLoadHelper">
+(function () {
+  var prefetched = Object.create(null);
+
+  function addDnsPrefetch(originUrl) {
+    try {
+      var u = new URL(originUrl, window.location.href);
+      var key = u.origin;
+      if (!key || document.querySelector('link[rel="dns-prefetch"][href="' + key + '"]')) return;
+      var link = document.createElement("link");
+      link.rel = "dns-prefetch";
+      link.href = key;
+      document.head.appendChild(link);
+    } catch (_e) {}
+  }
+
+  function prefetchLocalPage(anchor) {
+    if (!anchor || !anchor.href) return;
+    if (anchor.hasAttribute("download") || (anchor.target && anchor.target !== "_self")) return;
+    var url;
+    try {
+      url = new URL(anchor.href, window.location.href);
+    } catch (_e) {
+      return;
+    }
+    if (url.origin !== window.location.origin) return;
+    if (!/\.html$/i.test(url.pathname)) return;
+    var key = url.pathname + url.search;
+    if (prefetched[key]) return;
+    prefetched[key] = true;
+
+    var link = document.createElement("link");
+    link.rel = "prefetch";
+    link.href = url.href;
+    link.as = "document";
+    document.head.appendChild(link);
+  }
+
+  function tuneMediaElements() {
+    var imgs = document.querySelectorAll("img:not([decoding])");
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].setAttribute("decoding", "async");
+    }
+    var vids = document.querySelectorAll("video:not([preload])");
+    for (var j = 0; j < vids.length; j++) {
+      vids[j].setAttribute("preload", "metadata");
+    }
+  }
+
+  function onReady() {
+    addDnsPrefetch("https://fonts.googleapis.com");
+    addDnsPrefetch("https://fonts.gstatic.com");
+    tuneMediaElements();
+
+    document.addEventListener("pointerover", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (a) prefetchLocalPage(a);
+    }, { passive: true });
+
+    document.addEventListener("touchstart", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (a) prefetchLocalPage(a);
+    }, { passive: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", onReady);
+  } else {
+    onReady();
+  }
+})();
+</script>
+<script id="tpSessionWarmHelper">
+(function () {
+  var warmed = Object.create(null);
+  function warmLink(href) {
+    if (!href || warmed[href]) return;
+    warmed[href] = true;
+    try {
+      fetch(href, { credentials: "same-origin", cache: "force-cache" }).catch(function () {});
+    } catch (_e) {}
+  }
+  function bindWarmup() {
+    document.addEventListener("pointerenter", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href$=".html"], a[href*=".html?"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, window.location.href);
+        if (u.origin === window.location.origin) warmLink(u.href);
+      } catch (_e) {}
+    }, { capture: true, passive: true });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindWarmup);
+  } else {
+    bindWarmup();
+  }
+})();
+</script>
+</body>
+
+</html>

@@ -1,16 +1,188 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Teen Party  ·  Dynasty Beach Pass</title>
+    <link rel="icon" type="image/jpeg" href="./image_3cde5dc4.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
+<style id="verifyTicketPaymentStyle">
+  .verify-ticket-payment-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px;
+    padding: 14px 20px;
+    border: 1px solid rgba(255, 214, 153, 0.65);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f6b26b 0%, #e08b3e 100%);
+    color: #1c1008;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(224, 139, 62, 0.28);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  }
+  .verify-ticket-payment-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+    box-shadow: 0 14px 32px rgba(224, 139, 62, 0.38);
+  }
+  .verify-ticket-payment-btn:active {
+    transform: translateY(0);
+  }
+</style>
+<style id="pendingAdaptiveFontFix">
+html,
+body {
+  height: auto !important;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.detail-line {
+  font-size: clamp(0.78rem, 3vw, 0.9rem);
+  line-height: 1.38;
+}
+
+@media (max-width: 600px) {
+  .pass-title,
+  #pageHeading {
+    font-size: clamp(1.15rem, 4.6vw, 1.5rem);
+    line-height: 1.15;
+  }
+
+  .btn-pill,
+  .btn-role-primary,
+  .btn-role-secondary,
+  .btn-back-link {
+    font-size: clamp(0.72rem, 2.9vw, 0.82rem);
+    line-height: 1.25;
+  }
+}
+</style>
+<style id="universalResponsiveFontScale">
+:root {
+  --tp-font-body: clamp(0.875rem, 0.25vw + 0.82rem, 1rem);
+  --tp-font-small: clamp(0.75rem, 0.2vw + 0.7rem, 0.875rem);
+  --tp-font-label: clamp(0.6875rem, 0.18vw + 0.65rem, 0.8rem);
+  --tp-font-heading: clamp(1.25rem, 1.4vw + 0.95rem, 2rem);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --tp-font-body: clamp(0.8125rem, 3.2vw, 0.95rem);
+    --tp-font-small: clamp(0.71875rem, 2.8vw, 0.84rem);
+    --tp-font-label: clamp(0.65rem, 2.5vw, 0.76rem);
+    --tp-font-heading: clamp(1.1875rem, 5vw, 1.65rem);
+  }
+}
+
+body {
+  font-size: var(--tp-font-body);
+}
+</style>
+<style id="verifyTicketPaymentCenteredResponsive">
+#verifyTicketPaymentBtn.verify-ticket-payment-btn,
+.verify-ticket-payment-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  line-height: 1.25 !important;
+  font-size: clamp(0.74rem, 1.1vw + 0.45rem, 0.92rem) !important;
+  letter-spacing: clamp(0.02em, 0.35vw, 0.07em) !important;
+  padding: 11px 16px !important;
+  min-height: 44px !important;
+}
+
+#verifyTicketPaymentBtn.verify-ticket-payment-btn > *,
+.verify-ticket-payment-btn > * {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+}
+
+@media (max-width: 768px) {
+  #verifyTicketPaymentBtn.verify-ticket-payment-btn,
+  .verify-ticket-payment-btn {
+    width: 100% !important;
+    font-size: clamp(0.68rem, 3.1vw, 0.82rem) !important;
+    letter-spacing: clamp(0.015em, 0.4vw, 0.05em) !important;
+    padding: 10px 12px !important;
+    min-height: 42px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  #verifyTicketPaymentBtn.verify-ticket-payment-btn,
+  .verify-ticket-payment-btn {
+    font-size: 0.65rem !important;
+    letter-spacing: 0.015em !important;
+    padding: 9px 10px !important;
+  }
+}
+</style>
+<style id="fastMobileBackgroundStyle">
+.beach-backdrop,
+.intro-fallback-bg {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: layout style paint;
+}
+
+@media (max-width: 768px) {
+  .pass-card,
+  .ticket-glass-card,
+  .status-card,
+  .verify-card,
+  .detail-card,
+  .pass-stub,
+  .circle-nav,
+  .circle-btn,
+  .glass-home-btn {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .pass-card,
+  .ticket-glass-card,
+  .status-card,
+  .verify-card {
+    background: rgba(18, 12, 10, 0.9) !important;
+  }
+
+  .detail-card,
+  .pass-stub {
+    background: rgba(24, 16, 14, 0.88) !important;
+  }
+}
+</style>
+<link rel="preload" id="beachHeroPreload" as="image" href="./image_3cde5dc4.jpg" fetchpriority="high">
 </head>
 
 <body>
@@ -78,7 +250,7 @@
                             <line x1="13" y1="7" x2="13" y2="17" stroke-dasharray="2 2"></line>
                         </svg>
                     </span>
-                    <span class="circle-label">Buy Ticket</span>
+                    <span class="circle-label">Tickets</span>
                 </button>
                 <button type="button" class="circle-opt" data-view="timeplan">
                     <span class="circle-btn" aria-hidden="true">
@@ -118,7 +290,6 @@
                     </span>
                     <span class="circle-label">Developer</span>
                 </button>
-            </button>
             </nav>
 
             <main class="pass-card" id="invitationPage">
@@ -170,23 +341,9 @@
                     </div>
 
                     <aside class="pass-stub">
-                        <div class="price-card">
-                            <div class="info-label">Standard Entry Pass</div>
-                            <div class="price-amount"><span id="ticketPrice">20,000</span> <span>TSH</span></div>
-                        </div>
-
-                        <div class="barcode-box" aria-hidden="true">
-                            <div class="barcode-lines"></div>
-                            <div class="barcode-number">DB-15112026-TP20K</div>
-                        </div>
-
-                        <a id="checkoutButton" class="buy-button" href="#soon">
-                            BUY TICKET  ·  20,000 TSH
-                        </a>
-
-                        <p class="gate-caption" id="checkoutCaption">
-                            Ticket sales open soon. Save your confirmation pass for entry at Dynasty Beach.
-                        </p>
+                        <a id="checkoutButton" class="buy-button" href="payment-way.html">BUY TICKET NOW</a>
+                        <a href="verify-ticket-payment.html" id="verifyTicketPaymentBtn" class="verify-ticket-payment-btn">VERIFY TICKET PAYMENT</a>
+                        <p class="gate-caption" id="checkoutCaption">Having struggle to buy ticket or verify ticket? contact <a href="https://www.instagram.com/direct/t/17843332602618123" target="_blank" rel="noopener noreferrer" style="color:#ffd699;text-decoration:underline;">lexnex7470</a> at instagram and <a href="https://wa.me/255767149651" target="_blank" rel="noopener noreferrer" style="color:#ffd699;text-decoration:underline;">@F.R.I.D.A.Y_Techs +255 767 149 651</a> at whatsapp.</p>
                     </aside>
                 </section>
 
@@ -258,7 +415,7 @@
                     <h2 class="section-heading">Venue Map</h2>
 
                     <div class="venue-map">
-                        <iframe id="mapEmbed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        <iframe id="mapEmbed" loading="eager" fetchpriority="high" referrerpolicy="no-referrer-when-downgrade"
                             src="https://maps.google.com/maps?q=Dynasty%20Beach%20Resort%20Ununio&t=k&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
                         <div class="map-bar">
                             <span>Dynasty Beach  ·  Satellite View</span>
@@ -382,7 +539,6 @@
         document.getElementById('eventTime').textContent = EVENT.time;
         document.getElementById('timeNote').textContent = EVENT.timeNote;
         document.getElementById('eventVenue').textContent = EVENT.venue;
-        document.getElementById('ticketPrice').textContent = EVENT.price;
 
         const stubRows = document.getElementById('stubTimePlanRows');
         EVENT.timePlan.forEach((item) => {
@@ -402,7 +558,11 @@
         });
 
         const query = encodeURIComponent(EVENT.mapSearch);
-        document.getElementById('mapEmbed').src = `https://maps.google.com/maps?q=${query}&t=k&z=16&ie=UTF8&iwloc=&output=embed`;
+        const mapEmbed = document.getElementById('mapEmbed');
+        const targetMapSrc = `https://maps.google.com/maps?q=${query}&t=k&z=16&ie=UTF8&iwloc=&output=embed`;
+        if (mapEmbed && mapEmbed.getAttribute('src') !== targetMapSrc) {
+            mapEmbed.src = targetMapSrc;
+        }
         document.getElementById('mapLink').href = `https://www.google.com/maps/search/?api=1&query=${query}`;
 
         const buyBtn = document.getElementById('checkoutButton');
@@ -412,10 +572,10 @@
             buyBtn.href = EVENT.ticketUrl;
             buyBtn.target = "_blank";
             buyBtn.rel = "noopener";
-            buyBtn.textContent = `BUY TICKET  ·  ${EVENT.price} TSH`;
+            buyBtn.textContent = "BUY TICKET NOW";
             caption.textContent = "You will be taken to secure checkout. Keep your QR pass ready at the gate.";
         } else {
-            buyBtn.textContent = `TICKETS OPENING SOON  ·  ${EVENT.price} TSH`;
+            buyBtn.textContent = "BUY TICKET NOW";
             buyBtn.addEventListener('click', (event) => {
                 event.preventDefault();
                 alert("Online ticket checkout is opening shortly. Check back soon!");
@@ -429,12 +589,12 @@
         '  <h2 class="detail-heading">ABOUT THE DEVELOPER</h2>',
         '  <p class="detail-desc">Bright Bartholomew Mwacha is a 16-year-old self-taught software developer, tech innovator, and financial markets trader based in Arusha, Tanzania. Driven by a passion for building impactful digital solutions, Bright represents the next generation of young Tanzanian tech changemakers · bridging the gap between modern technology and financial empowerment.</p>',
         '  <p class="detail-desc">Beyond writing code and crafting user-focused applications, Bright is an active trader in both the Tanzanian (DSE) and international stock markets, combining analytical thinking with real-world market experience to build smarter tools for the future.</p>',
-        '  <h2 class="detail-heading dev-subhead">SUPPORT THE DEVELOPER</h2>',
-        '  <p class="detail-desc">Every contribution directly supports Bright\'s ongoing projects, learning tools, and mission to drive tech innovation in Tanzania. You can send financial support via mobile money at <strong>Airtel Money:</strong> <a href="tel:+255785515950">+255 785 515 950</a> (Simphorose Paul Kimario).</p>',
-        '  <p class="detail-desc">Note: Once you have completed a transaction, please send a quick message or receipt via WhatsApp, Telegram, or Email so the developer can personally acknowledge and thank you.</p>',
+        '  <h2 class="detail-heading dev-subhead">STARTUP SUPPORT &amp; COLLABORATION</h2>',
+        '  <p class="detail-desc">Bright is open to teaming up with ambitious builders, designers, developers, mentors, and early partners who want to launch and scale practical tech startups and digital products out of Tanzania. Whether you have an early idea, want to co-build an MVP, or can offer mentorship, distribution, or strategic backing, reach out and let\'s build something real together.</p>',
+        '  <p class="detail-desc">Send a quick pitch or note via WhatsApp, Telegram, or Email with what you are building and how you would like to collaborate so we can connect directly.</p>',
         '  <h2 class="detail-heading dev-subhead">CONNECT &amp; COLLABORATE</h2>',
         '  <p class="detail-desc">Whether you want to collaborate on a project, discuss tech and trading, or share feedback, feel free to reach out directly through any of the channels below:</p>',
-        '  <p class="detail-desc"><strong>Email:</strong> <a href="mailto:fridaytechs101@gmail.com">fridaytechs101@gmail.com</a> &bull; <strong>WhatsApp:</strong> <a href="https://wa.me/255753515959" target="_blank" rel="noopener noreferrer">+255 753 515 959</a> &bull; <strong>Telegram:</strong> <a href="https://t.me/Nex" target="_blank" rel="noopener noreferrer">Nex</a> &bull; <strong>Instagram:</strong> <a href="https://www.instagram.com/Lexnex7470/" target="_blank" rel="noopener noreferrer">@Lexnex7470</a></p>',
+        '  <p class="detail-desc"><strong>Email:</strong> <a href="mailto:fridaytechs101@gmail.com">fridaytechs101@gmail.com</a> &bull; <strong>WhatsApp:</strong> <a href="https://wa.me/255767149651" target="_blank" rel="noopener noreferrer">+255 753 515 959</a> &bull; <strong>Telegram:</strong> <a href="https://t.me/Nex" target="_blank" rel="noopener noreferrer">Nex</a> &bull; <strong>Instagram:</strong> <a href="https://www.instagram.com/Lexnex7470/" target="_blank" rel="noopener noreferrer">@Lexnex7470</a></p>',
         '</article>'
     ].join('\n');
 
@@ -534,6 +694,16 @@
             badge.className = 'mobile-scroll-badge';
             badge.setAttribute('aria-hidden', 'true');
             badge.innerHTML = '<span>Scroll for more</span><span class="scroll-arrow">&darr;</span>';
+            badge.addEventListener('click', function () {
+                var scroller = findActiveScroller();
+                var step = Math.max(180, Math.round((scroller ? scroller.clientHeight : window.innerHeight) * 0.68));
+                if (scroller && scroller.scrollHeight - scroller.clientHeight > 12) {
+                    scroller.scrollBy({ top: step, behavior: 'smooth' });
+                } else {
+                    window.scrollBy({ top: step, behavior: 'smooth' });
+                }
+                setTimeout(updateBadge, 260);
+            });
             document.body.appendChild(badge);
         }
 
@@ -656,6 +826,271 @@
         resetToTopOnNav();
         setTimeout(resetToTopOnNav, 60);
     });
+})();
+</script>
+
+<script>
+(function () {
+  function wireDirectTicketNavigation() {
+    var btn = document.getElementById("checkoutButton");
+    if (!btn) return;
+    btn.setAttribute("href", "payment-way.html");
+    btn.removeAttribute("disabled");
+    btn.removeAttribute("aria-disabled");
+    if (btn.dataset.directTicketWired === "1") return;
+    btn.dataset.directTicketWired = "1";
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") {
+        e.stopImmediatePropagation();
+      }
+      window.location.href = "payment-way.html";
+    }, true);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", wireDirectTicketNavigation);
+  } else {
+    wireDirectTicketNavigation();
+  }
+  window.addEventListener("load", wireDirectTicketNavigation);
+})();
+</script>
+<script id="inviteStageAutoOpen">
+  (function () {
+    var STORAGE_KEY = "teenPartyStage";
+    var landingLocked = false;
+
+    function getStageEls() {
+      return {
+        videoIntro: document.getElementById("videoIntro"),
+        inviteStage: document.getElementById("inviteStage"),
+        videoEl: document.getElementById("promoVideo"),
+        infoView: document.querySelector('.page-view[data-page="info"]'),
+        infoCircle: document.querySelector('.circle-opt[data-view="info"]')
+      };
+    }
+
+    function returnToLanding() {
+      landingLocked = true;
+      try { sessionStorage.removeItem(STORAGE_KEY); sessionStorage.removeItem("teenPartyView"); } catch (_e) {}
+
+      try {
+        var u = new URL(window.location.href);
+        if (u.searchParams.has("stage")) {
+          u.searchParams.delete("stage");
+          var q = u.searchParams.toString();
+          window.history.replaceState({}, "", u.pathname + (q ? "?" + q : "") + u.hash);
+        }
+      } catch (_e) {}
+
+      var els = getStageEls();
+      if (els.inviteStage) {
+        els.inviteStage.classList.remove("is-visible");
+        els.inviteStage.style.removeProperty("display");
+        els.inviteStage.style.removeProperty("opacity");
+        els.inviteStage.style.removeProperty("visibility");
+      }
+      if (els.videoIntro) {
+        els.videoIntro.classList.remove("is-hidden");
+        els.videoIntro.style.removeProperty("display");
+      }
+      if (typeof enterLandingScene === "function") {
+        try { enterLandingScene(); } catch (_e) {}
+      }
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function restoreInviteStage() {
+      if (landingLocked) return;
+      var params = new URLSearchParams(window.location.search || "");
+      var saved = "";
+      try { saved = sessionStorage.getItem(STORAGE_KEY) || ""; } catch (_e) {}
+      if (params.get("stage") !== "invite" && saved !== "invite") return;
+
+      try { sessionStorage.setItem(STORAGE_KEY, "invite"); } catch (_e) {}
+
+      var els = getStageEls();
+      if (els.videoIntro) {
+        els.videoIntro.classList.add("is-hidden");
+        els.videoIntro.style.display = "none";
+      }
+      if (els.inviteStage) {
+        els.inviteStage.classList.add("is-visible");
+        els.inviteStage.style.display = "block";
+        els.inviteStage.style.opacity = "1";
+        els.inviteStage.style.visibility = "visible";
+      }
+      var reqView = params.get("view") || "";
+      if (!reqView) {
+        try { reqView = sessionStorage.getItem("teenPartyView") || ""; } catch (_e) {}
+      }
+      if (reqView) {
+        try { sessionStorage.removeItem("teenPartyView"); } catch (_e) {}
+      }
+      if (reqView) {
+        document.querySelectorAll(".page-view").forEach(function (pv) {
+          pv.classList.toggle("is-active", pv.getAttribute("data-page") === reqView);
+        });
+        document.querySelectorAll(".circle-opt").forEach(function (cb) {
+          cb.classList.toggle("is-active", cb.getAttribute("data-view") === reqView);
+        });
+      }
+      if (els.infoView && !document.querySelector(".page-view.is-active")) {
+        els.infoView.classList.add("is-active");
+      }
+      if (els.infoCircle && !document.querySelector(".circle-opt.is-active")) {
+        els.infoCircle.classList.add("is-active");
+      }
+      if (els.videoEl && typeof els.videoEl.pause === "function") {
+        try { els.videoEl.pause(); } catch (_e) {}
+      }
+    }
+
+    document.addEventListener("click", function (ev) {
+      if (ev.target.closest("#homeBtn")) {
+        ev.preventDefault();
+        returnToLanding();
+        setTimeout(returnToLanding, 0);
+      } else if (ev.target.closest("#openInviteBtn") || ev.target.closest(".circle-opt") || ev.target.closest("#checkoutButton")) {
+        landingLocked = false;
+        try { sessionStorage.setItem(STORAGE_KEY, "invite"); } catch (_e) {}
+        var els = getStageEls();
+        if (els.inviteStage) {
+          els.inviteStage.style.removeProperty("display");
+          els.inviteStage.style.removeProperty("opacity");
+          els.inviteStage.style.removeProperty("visibility");
+        }
+        if (els.videoIntro) {
+          els.videoIntro.style.removeProperty("display");
+        }
+      }
+    }, true);
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", restoreInviteStage);
+    } else {
+      restoreInviteStage();
+    }
+    window.addEventListener("pageshow", function () {
+      if (!landingLocked) restoreInviteStage();
+    });
+  })();
+</script>
+<script>
+(function () {
+  function syncInviteBodyClass() {
+    var stage = document.getElementById("inviteStage");
+    var isOpen = !!(stage && stage.classList.contains("is-visible") && getComputedStyle(stage).display !== "none");
+    document.body.classList.toggle("invite-open", isOpen);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncInviteBodyClass);
+  } else {
+    syncInviteBodyClass();
+  }
+  window.addEventListener("pageshow", syncInviteBodyClass);
+  setInterval(syncInviteBodyClass, 120);
+})();
+</script>
+<script id="fastPageLoadHelper">
+(function () {
+  var prefetched = Object.create(null);
+
+  function addDnsPrefetch(originUrl) {
+    try {
+      var u = new URL(originUrl, window.location.href);
+      var key = u.origin;
+      if (!key || document.querySelector('link[rel="dns-prefetch"][href="' + key + '"]')) return;
+      var link = document.createElement("link");
+      link.rel = "dns-prefetch";
+      link.href = key;
+      document.head.appendChild(link);
+    } catch (_e) {}
+  }
+
+  function prefetchLocalPage(anchor) {
+    if (!anchor || !anchor.href) return;
+    if (anchor.hasAttribute("download") || (anchor.target && anchor.target !== "_self")) return;
+    var url;
+    try {
+      url = new URL(anchor.href, window.location.href);
+    } catch (_e) {
+      return;
+    }
+    if (url.origin !== window.location.origin) return;
+    if (!/\.html$/i.test(url.pathname)) return;
+    var key = url.pathname + url.search;
+    if (prefetched[key]) return;
+    prefetched[key] = true;
+
+    var link = document.createElement("link");
+    link.rel = "prefetch";
+    link.href = url.href;
+    link.as = "document";
+    document.head.appendChild(link);
+  }
+
+  function tuneMediaElements() {
+    var imgs = document.querySelectorAll("img:not([decoding])");
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].setAttribute("decoding", "async");
+    }
+    var vids = document.querySelectorAll("video:not([preload])");
+    for (var j = 0; j < vids.length; j++) {
+      vids[j].setAttribute("preload", "metadata");
+    }
+  }
+
+  function onReady() {
+    addDnsPrefetch("https://fonts.googleapis.com");
+    addDnsPrefetch("https://fonts.gstatic.com");
+    tuneMediaElements();
+
+    document.addEventListener("pointerover", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (a) prefetchLocalPage(a);
+    }, { passive: true });
+
+    document.addEventListener("touchstart", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (a) prefetchLocalPage(a);
+    }, { passive: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", onReady);
+  } else {
+    onReady();
+  }
+})();
+</script>
+<script id="tpSessionWarmHelper">
+(function () {
+  var warmed = Object.create(null);
+  function warmLink(href) {
+    if (!href || warmed[href]) return;
+    warmed[href] = true;
+    try {
+      fetch(href, { credentials: "same-origin", cache: "force-cache" }).catch(function () {});
+    } catch (_e) {}
+  }
+  function bindWarmup() {
+    document.addEventListener("pointerenter", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href$=".html"], a[href*=".html?"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, window.location.href);
+        if (u.origin === window.location.origin) warmLink(u.href);
+      } catch (_e) {}
+    }, { capture: true, passive: true });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindWarmup);
+  } else {
+    bindWarmup();
+  }
 })();
 </script>
 </body>

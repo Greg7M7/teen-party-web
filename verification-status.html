@@ -1,0 +1,659 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verification Status · Teen Party</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .invite-stage { display: block !important; opacity: 1 !important; visibility: visible !important; }
+    .back-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.24));
+      background: var(--glass-base, rgba(20, 14, 12, 0.68));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text-primary, #ffffff);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .back-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .status-shell { width: 100%; max-width: 640px; margin: 72px auto 36px; padding: 0 16px; }
+    .status-card {
+      background: var(--glass-base, rgba(18, 12, 10, 0.78));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.16));
+      box-shadow: var(--pass-shadow, 0 20px 50px rgba(0, 0, 0, 0.45)), inset 0 1px 0 var(--rim-light, rgba(255, 255, 255, 0.12));
+      border-radius: 24px;
+      padding: 24px 20px;
+    }
+    .status-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.06;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+    .dispatch-prompt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 520px) { .dispatch-prompt-grid { grid-template-columns: 1fr; } }
+    .dispatch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px 14px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .dispatch-whatsapp {
+      border: 1px solid rgba(255, 214, 153, 0.65);
+      background: linear-gradient(135deg, #f6b26b 0%, #e08b3e 100%);
+      color: #1c1008;
+    }
+    .dispatch-instagram {
+      border: 1px solid rgba(255, 198, 130, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffe4c4;
+    }
+    .ig-notice {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 214, 153, 0.35);
+      background: rgba(12, 8, 7, 0.72);
+      color: #ffe4c4;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .ig-notice.is-visible { display: block; }
+    .bottom-back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 198, 130, 0.34);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f5dec3;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+<style id="mobileTileScrollPolish">
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 24px !important;
+  }
+  .btn-pill,
+  .btn-role-primary,
+  .btn-role-secondary,
+  .btn-guide-mini,
+  .btn-back-link {
+    min-height: 42px !important;
+    padding: 10px 14px !important;
+    font-size: 0.72rem !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.05em !important;
+  }
+}
+</style>
+<style id="statusMobileResponsiveFix">
+.status-card,
+.status-card * {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.status-title {
+  font-size: clamp(1.2rem, 5.2vw, 1.95rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: 0.02em !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+.dispatch-btn,
+.bottom-back-btn,
+.back-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  white-space: normal !important;
+  line-height: 1.28 !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+@media (max-width: 768px) {
+  .status-shell {
+    padding: 0 12px !important;
+  }
+
+  .status-card {
+    padding: 18px 14px 22px !important;
+  }
+
+  .status-title {
+    font-size: clamp(1.08rem, 5.4vw, 1.45rem) !important;
+    margin-bottom: 14px !important;
+  }
+
+  .dispatch-btn {
+    min-height: 44px !important;
+    padding: 11px 14px !important;
+    font-size: clamp(0.72rem, 3.3vw, 0.84rem) !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  .bottom-back-btn {
+    min-height: 42px !important;
+    padding: 10px 12px !important;
+    font-size: clamp(0.68rem, 3.1vw, 0.78rem) !important;
+    letter-spacing: 0.03em !important;
+  }
+
+  .back-btn {
+    padding: 8px 12px !important;
+    font-size: clamp(0.7rem, 3vw, 0.8rem) !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .status-title {
+    font-size: 1rem !important;
+  }
+
+  .dispatch-btn,
+  .bottom-back-btn {
+    font-size: 0.68rem !important;
+    padding: 10px 10px !important;
+    letter-spacing: 0.02em !important;
+  }
+}
+</style>
+<style id="fridayWhatsappBtnResponsive">
+#verifyWhatsappBtn.dispatch-btn.dispatch-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.25;
+  font-size: clamp(0.72rem, 3.1vw, 0.86rem);
+  letter-spacing: clamp(0.01em, 0.4vw, 0.06em);
+  padding: 11px 14px;
+  min-height: 44px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  #verifyWhatsappBtn.dispatch-btn.dispatch-whatsapp {
+    font-size: clamp(0.66rem, 3vw, 0.78rem);
+    letter-spacing: 0.02em;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  #verifyWhatsappBtn.dispatch-btn.dispatch-whatsapp {
+    font-size: 0.63rem;
+    letter-spacing: 0.01em;
+    padding: 9px 10px;
+  }
+}
+</style>
+<style id="pendingAdaptiveFontFix">
+html,
+body {
+  height: auto !important;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.detail-line {
+  font-size: clamp(0.78rem, 3vw, 0.9rem);
+  line-height: 1.38;
+}
+
+@media (max-width: 600px) {
+  .pass-title,
+  #pageHeading {
+    font-size: clamp(1.15rem, 4.6vw, 1.5rem);
+    line-height: 1.15;
+  }
+
+  .btn-pill,
+  .btn-role-primary,
+  .btn-role-secondary,
+  .btn-back-link {
+    font-size: clamp(0.72rem, 2.9vw, 0.82rem);
+    line-height: 1.25;
+  }
+}
+</style>
+<style id="universalResponsiveFontScale">
+:root {
+  --tp-font-body: clamp(0.875rem, 0.25vw + 0.82rem, 1rem);
+  --tp-font-small: clamp(0.75rem, 0.2vw + 0.7rem, 0.875rem);
+  --tp-font-label: clamp(0.6875rem, 0.18vw + 0.65rem, 0.8rem);
+  --tp-font-heading: clamp(1.25rem, 1.4vw + 0.95rem, 2rem);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --tp-font-body: clamp(0.8125rem, 3.2vw, 0.95rem);
+    --tp-font-small: clamp(0.71875rem, 2.8vw, 0.84rem);
+    --tp-font-label: clamp(0.65rem, 2.5vw, 0.76rem);
+    --tp-font-heading: clamp(1.1875rem, 5vw, 1.65rem);
+  }
+}
+
+body {
+  font-size: var(--tp-font-body);
+}
+</style>
+<style id="fastMobileBackgroundStyle">
+.beach-backdrop,
+.intro-fallback-bg {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: layout style paint;
+}
+
+@media (max-width: 768px) {
+  .pass-card,
+  .ticket-glass-card,
+  .status-card,
+  .verify-card,
+  .detail-card,
+  .pass-stub,
+  .circle-nav,
+  .circle-btn,
+  .glass-home-btn {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .pass-card,
+  .ticket-glass-card,
+  .status-card,
+  .verify-card {
+    background: rgba(18, 12, 10, 0.9) !important;
+  }
+
+  .detail-card,
+  .pass-stub {
+    background: rgba(24, 16, 14, 0.88) !important;
+  }
+}
+</style>
+<link rel="preload" id="beachHeroPreload" as="image" href="./image_3cde5dc4.jpg" fetchpriority="high">
+</head>
+<body>
+  <div class="beach-backdrop"></div>
+
+  <main class="status-shell">
+    <section class="status-card" aria-label="Send Verification">
+      <h1 class="status-title">Send Verification</h1>
+
+      <div class="dispatch-prompt-grid" role="group" aria-label="Choose Verification Channel">
+        <a id="verifyWhatsappBtn" href="https://wa.me/255767149651" target="_blank" rel="noopener noreferrer" class="dispatch-btn dispatch-whatsapp">
+          Verify via WhatsApp by F.R.I.D.A.Y_Techs
+        </a>
+        <a id="verifyInstagramBtn" href="https://www.instagram.com/lexnex7470/" target="_blank" rel="noopener noreferrer" class="dispatch-btn dispatch-instagram">
+          Instagram by Lexnex7470
+        </a>
+        <div id="igDirectFallbackNote" class="ig-verifier-notice" style="margin-top:10px;padding:10px 12px;font-size:0.78rem;line-height:1.45;">
+  <strong>How to verify on Instagram:</strong> Clicking above opens <a href="https://www.instagram.com/lexnex7470/" target="_blank" rel="noopener noreferrer">@lexnex7470</a>'s profile and automatically copies your verification message to your clipboard. Once on the profile, tap <strong>Message</strong> and <strong>paste</strong> the copied message.
+</div>
+<div id="igCopyStatus" class="ig-verifier-notice" role="status" aria-live="polite" style="display:none;margin-top:8px;padding:8px 12px;font-size:0.76rem;line-height:1.4;"></div>
+      </div>
+
+      <p id="igNotice" class="ig-notice" role="status" aria-live="polite">
+        Notice, When you verify via instgram by lexnex7470, there will be no auto draft unlike whatsapp so you have to open your clipboard and you will find the message to send to lexnex7470 so as to review your request
+      </p>
+
+      <a href="verify-ticket-payment.html" id="bottomBackBtn" class="bottom-back-btn" onclick="event.preventDefault(); if (window.history.length > 1) { window.history.back(); } else if (document.referrer) { window.location.href = document.referrer; } else { window.location.href = 'verify-ticket-payment.html'; }">← BACK TO PREVIOUS PAGE</a>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = "255767149651";
+      const INSTAGRAM_DM_URL = "https://ig.me/m/lexnex7470";
+
+      const params = new URLSearchParams(window.location.search);
+      const queryRef = (params.get("ref") || "").trim();
+      const querySms = (params.get("sms") || "").trim();
+      const querySlip = (params.get("slip") || "").trim();
+
+      let data = null;
+      try {
+        data = JSON.parse(localStorage.getItem("latest_ticket_verification") || "null");
+      } catch (_e) {}
+
+      const refVal = (queryRef || (data && data.reference_code) || "—").trim();
+      const smsText = (querySms || (data && data.sms_message ? String(data.sms_message) : "")).trim();
+      const slipUrl = (querySlip || (data && data.slip_url) || "").trim();
+
+      function buildVerificationDraft() {
+        const lines = [
+          "TICKET PAYMENT VERIFICATION",
+          "Reference Code: " + refVal
+        ];
+        if (smsText) {
+          lines.push("Transaction Message from Provider:\n" + smsText);
+        }
+        if (slipUrl) {
+          lines.push("Slip Image: " + slipUrl);
+        }
+        lines.push("Please verify my ticket payment manually.");
+        return lines.join("\n");
+      }
+
+      function copyToClipboardTop(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (_e) {}
+      }
+
+      const draftText = buildVerificationDraft();
+      const waBtn = document.getElementById("verifyWhatsappBtn");
+      const igBtn = document.getElementById("verifyInstagramBtn");
+      const igNotice = document.getElementById("igNotice");
+
+      if (waBtn) {
+        waBtn.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(draftText);
+      }
+
+      if (igBtn) {
+        igBtn.href = INSTAGRAM_DM_URL;
+        igBtn.addEventListener("click", function () {
+          copyToClipboardTop(draftText);
+          if (igNotice) {
+            igNotice.classList.add("is-visible");
+          }
+        });
+      }
+    })();
+  </script>
+<script id="igProfileAutoCopy">
+(function () {
+  function getVerificationDraftText() {
+    var params = new URLSearchParams(window.location.search);
+    var qRef = (params.get("ref") || "").trim();
+    var qSms = (params.get("sms") || "").trim();
+    var qSlip = (params.get("slip") || "").trim();
+
+    var stored = null;
+    try {
+      var rawStored = localStorage.getItem("latest_ticket_verification");
+      if (rawStored) stored = JSON.parse(rawStored);
+    } catch (_e) {}
+
+    var refVal = (qRef || (stored && stored.reference_code) || "").trim();
+    var smsVal = (qSms || (stored && stored.sms_message ? String(stored.sms_message) : "")).trim();
+    var slipVal = (qSlip || (stored && stored.slip_url) || "").trim();
+
+    if (refVal || smsVal || slipVal) {
+      var lines = [
+        "TICKET PAYMENT VERIFICATION",
+        "Reference Code: " + (refVal || "—")
+      ];
+      if (smsVal) {
+        lines.push("Transaction Message from Provider:\n" + smsVal);
+      }
+      if (slipVal) {
+        lines.push("Slip Image: " + slipVal);
+      }
+      lines.push("Please verify my ticket payment manually.");
+      return lines.join("\n");
+    }
+
+    var candidates = [
+      window.__VERIFICATION_MESSAGE__,
+      window.verificationMessage,
+      window.igVerificationMessage
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      if (typeof candidates[i] === "string" && candidates[i].trim()) {
+        return candidates[i].trim();
+      }
+    }
+
+    var fields = Array.from(document.querySelectorAll("textarea, input[type='text'], pre, code, [data-verify-message]"));
+    for (var j = 0; j < fields.length; j++) {
+      var el = fields[j];
+      var val = ("value" in el ? el.value : el.textContent) || "";
+      if (/reference|ticket|payment|verify|order/i.test(val) && val.trim().length > 10) {
+        return val.trim();
+      }
+    }
+
+    try {
+      var keys = Object.keys(sessionStorage);
+      for (var k = 0; k < keys.length; k++) {
+        var raw = sessionStorage.getItem(keys[k]) || "";
+        if (/reference|ticket|verify|payment/i.test(raw) && raw.length > 12) {
+          return raw;
+        }
+      }
+    } catch (_e) {}
+
+    return "Teen Party Ticket Payment Verification Request — please review my reference and payment details.";
+  }
+
+  function setCopyNotice(msg) {
+    var statusEl = document.getElementById("igCopyStatus");
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.style.display = "block";
+  }
+
+  function copyTextFallback(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function bindIgAutoCopy() {
+    var igBtn = document.getElementById("verifyInstagramBtn");
+    if (!igBtn || igBtn.dataset.igAutoCopyBound === "1") return;
+    igBtn.dataset.igAutoCopyBound = "1";
+    igBtn.setAttribute("href", "https://www.instagram.com/lexnex7470/");
+
+    igBtn.addEventListener("click", function () {
+      var textToCopy = getVerificationDraftText();
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(textToCopy).then(function () {
+          setCopyNotice("Verification message copied to clipboard. Tap Message on @lexnex7470's profile and paste.");
+        }).catch(function () {
+          var copiedFallback = copyTextFallback(textToCopy);
+          setCopyNotice(copiedFallback
+            ? "Verification message copied to clipboard. Tap Message on @lexnex7470's profile and paste."
+            : "Could not auto-copy automatically—please copy your verification details and paste after tapping Message on @lexnex7470.");
+        });
+      } else {
+        var copiedSync = copyTextFallback(textToCopy);
+        setCopyNotice(copiedSync
+          ? "Verification message copied to clipboard. Tap Message on @lexnex7470's profile and paste."
+          : "Could not auto-copy automatically—please copy your verification details and paste after tapping Message on @lexnex7470.");
+      }
+    }, true);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindIgAutoCopy);
+  } else {
+    bindIgAutoCopy();
+  }
+})();
+</script>
+<script id="fastPageLoadHelper">
+(function () {
+  var prefetched = Object.create(null);
+
+  function addDnsPrefetch(originUrl) {
+    try {
+      var u = new URL(originUrl, window.location.href);
+      var key = u.origin;
+      if (!key || document.querySelector('link[rel="dns-prefetch"][href="' + key + '"]')) return;
+      var link = document.createElement("link");
+      link.rel = "dns-prefetch";
+      link.href = key;
+      document.head.appendChild(link);
+    } catch (_e) {}
+  }
+
+  function prefetchLocalPage(anchor) {
+    if (!anchor || !anchor.href) return;
+    if (anchor.hasAttribute("download") || (anchor.target && anchor.target !== "_self")) return;
+    var url;
+    try {
+      url = new URL(anchor.href, window.location.href);
+    } catch (_e) {
+      return;
+    }
+    if (url.origin !== window.location.origin) return;
+    if (!/\.html$/i.test(url.pathname)) return;
+    var key = url.pathname + url.search;
+    if (prefetched[key]) return;
+    prefetched[key] = true;
+
+    var link = document.createElement("link");
+    link.rel = "prefetch";
+    link.href = url.href;
+    link.as = "document";
+    document.head.appendChild(link);
+  }
+
+  function tuneMediaElements() {
+    var imgs = document.querySelectorAll("img:not([decoding])");
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].setAttribute("decoding", "async");
+    }
+    var vids = document.querySelectorAll("video:not([preload])");
+    for (var j = 0; j < vids.length; j++) {
+      vids[j].setAttribute("preload", "metadata");
+    }
+  }
+
+  function onReady() {
+    addDnsPrefetch("https://fonts.googleapis.com");
+    addDnsPrefetch("https://fonts.gstatic.com");
+    tuneMediaElements();
+
+    document.addEventListener("pointerover", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (a) prefetchLocalPage(a);
+    }, { passive: true });
+
+    document.addEventListener("touchstart", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (a) prefetchLocalPage(a);
+    }, { passive: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", onReady);
+  } else {
+    onReady();
+  }
+})();
+</script>
+<script id="tpSessionWarmHelper">
+(function () {
+  var warmed = Object.create(null);
+  function warmLink(href) {
+    if (!href || warmed[href]) return;
+    warmed[href] = true;
+    try {
+      fetch(href, { credentials: "same-origin", cache: "force-cache" }).catch(function () {});
+    } catch (_e) {}
+  }
+  function bindWarmup() {
+    document.addEventListener("pointerenter", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href$=".html"], a[href*=".html?"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, window.location.href);
+        if (u.origin === window.location.origin) warmLink(u.href);
+      } catch (_e) {}
+    }, { capture: true, passive: true });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindWarmup);
+  } else {
+    bindWarmup();
+  }
+})();
+</script>
+</body>
+</html>

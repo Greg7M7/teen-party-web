@@ -1,0 +1,1167 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Deposit Pass Request · Teen Party</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .invite-stage { display: block !important; opacity: 1 !important; visibility: visible !important; }
+    .pass-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 18px auto 0;
+    }
+
+    .pass-card {
+      background: var(--glass-base);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--pass-shadow), inset 0 1px 0 var(--rim-light);
+      border-radius: 24px;
+      padding: 24px 20px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .pass-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-coral-hover);
+    }
+
+    .status-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 87, 51, 0.2);
+      color: #FFB4A2;
+      border: 1px solid rgba(255, 107, 74, 0.42);
+    }
+
+    .status-chip.is-cancelled {
+      background: rgba(239, 68, 68, 0.2);
+      color: #FCA5A5;
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .pass-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.5rem, 4.8vw, 2.05rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.06;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .ref-box {
+      background: rgba(14, 9, 8, 0.78);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .ref-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-sand-muted);
+      margin-bottom: 4px;
+    }
+
+    .ref-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .pay-instruction {
+      background: rgba(255, 87, 51, 0.12);
+      border: 1px solid rgba(255, 107, 74, 0.34);
+      color: var(--text-sand);
+      padding: 13px 15px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .pay-instruction strong {
+      color: var(--text-primary);
+    }
+
+    .details-grid {
+      display: grid;
+      gap: 9px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .detail-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-sand);
+    }
+
+    .detail-line span:last-child {
+      color: var(--text-primary);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .sync-msg {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #FFB4A2;
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-pill {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid var(--glass-border);
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    .btn-copy:hover {
+      border-color: var(--accent-coral);
+      background: rgba(255, 87, 51, 0.16);
+    }
+
+    .btn-cancel {
+      background: rgba(185, 28, 28, 0.22);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #FECACA;
+    }
+
+    .btn-cancel:hover:not(:disabled) {
+      background: rgba(220, 38, 38, 0.36);
+      border-color: #F87171;
+    }
+
+    .btn-cancel:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-back-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 6px;
+      color: var(--text-sand);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px;
+    }
+
+    .btn-back-link:hover {
+      color: var(--text-primary);
+    }
+      .manual-guide-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin: 10px 0 18px;
+    }
+    .btn-guide-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 198, 130, 0.38);
+      background: rgba(255, 184, 108, 0.12);
+      color: #ffd8a8;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-guide-mini:hover {
+      background: rgba(255, 184, 108, 0.24);
+      border-color: rgba(255, 198, 130, 0.7);
+      transform: translateY(-1px);
+    }
+    .guide-steps-list {
+      margin: 14px 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+      color: rgba(255, 244, 232, 0.92);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+    .guide-steps-list li strong {
+      color: #ffd8a8;
+    }
+    .guide-note-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 184, 108, 0.08);
+      border: 1px solid rgba(255, 198, 130, 0.22);
+      font-size: 0.85rem;
+      color: rgba(255, 236, 214, 0.85);
+      line-height: 1.5;
+    }
+    .dial-link {
+      color: #ffd8a8;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .btn-role-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px 20px;
+      border: 1px solid rgba(255, 214, 153, 0.65);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f6b26b 0%, #e08b3e 100%);
+      color: #1c1008;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(224, 139, 62, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .btn-role-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 14px 32px rgba(224, 139, 62, 0.38);
+    }
+    .btn-role-primary:active {
+      transform: translateY(0);
+    }
+    .flow-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 198, 130, 0.34);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f5dec3;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .flow-back-link:hover {
+      background: rgba(255, 184, 108, 0.16);
+      border-color: rgba(255, 198, 130, 0.68);
+      color: #fff6ec;
+      transform: translateY(-1px);
+    }
+  </style>
+<style id="mobileTileScrollPolish">
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 24px !important;
+  }
+  .btn-pill,
+  .btn-role-primary,
+  .btn-role-secondary,
+  .btn-guide-mini,
+  .btn-back-link {
+    min-height: 42px !important;
+    padding: 10px 14px !important;
+    font-size: 0.72rem !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.05em !important;
+  }
+}
+</style>
+<style id="pendingAdaptiveFontFix">
+html,
+body {
+  min-height: 100%;
+  height: auto !important;
+  overflow-x: clip;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pass-shell,
+.pass-card,
+.ref-box,
+.details-box,
+.actions-stack {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.pass-card {
+  padding-bottom: 28px !important;
+}
+
+.pass-card .detail-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: clamp(0.78rem, 3vw, 0.9rem);
+  line-height: 1.38;
+}
+
+.pass-card .detail-line span {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pass-card .actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.pass-card .btn-pill,
+.pass-card .btn-role-primary,
+.pass-card .btn-role-secondary,
+.pass-card .btn-back-link {
+  box-sizing: border-box;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.25;
+}
+</style>
+<style id="universalResponsiveFontScale">
+:root {
+  --tp-font-body: clamp(0.875rem, 0.25vw + 0.82rem, 1rem);
+  --tp-font-small: clamp(0.75rem, 0.2vw + 0.7rem, 0.875rem);
+  --tp-font-label: clamp(0.6875rem, 0.18vw + 0.65rem, 0.8rem);
+  --tp-font-heading: clamp(1.25rem, 1.4vw + 0.95rem, 2rem);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --tp-font-body: clamp(0.8125rem, 3.2vw, 0.95rem);
+    --tp-font-small: clamp(0.71875rem, 2.8vw, 0.84rem);
+    --tp-font-label: clamp(0.65rem, 2.5vw, 0.76rem);
+    --tp-font-heading: clamp(1.1875rem, 5vw, 1.65rem);
+  }
+}
+
+body {
+  font-size: var(--tp-font-body);
+}
+</style>
+<style id="fastMobileBackgroundStyle">
+.beach-backdrop,
+.intro-fallback-bg {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: layout style paint;
+}
+
+@media (max-width: 768px) {
+  .pass-card,
+  .ticket-glass-card,
+  .status-card,
+  .verify-card,
+  .detail-card,
+  .pass-stub,
+  .circle-nav,
+  .circle-btn,
+  .glass-home-btn {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .pass-card,
+  .ticket-glass-card,
+  .status-card,
+  .verify-card {
+    background: rgba(18, 12, 10, 0.9) !important;
+  }
+
+  .detail-card,
+  .pass-stub {
+    background: rgba(24, 16, 14, 0.88) !important;
+  }
+}
+</style>
+<link rel="preload" id="beachHeroPreload" as="image" href="./image_3cde5dc4.jpg" fetchpriority="high">
+<script id="directMobileScrollGuard">
+(function () {
+  window.addEventListener("touchmove", function (e) {
+    if (e && e.cancelable && e.touches && e.touches.length === 1) {
+      // Allow normal 1-finger vertical page scroll
+    }
+  }, { passive: true, capture: true });
+})();
+</script>
+<style id="mobileTouchScrollClean">
+*,
+*::before,
+*::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html {
+  height: auto !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  touch-action: pan-y pinch-zoom !important;
+  -webkit-text-size-adjust: 100% !important;
+}
+
+body {
+  height: auto !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+  position: static !important;
+  transform: none !important;
+  touch-action: pan-y pinch-zoom !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.beach-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  touch-action: none !important;
+}
+
+.invite-stage,
+.page-view,
+.pass-wrap,
+.pass-shell,
+.pass-card,
+.details-box,
+.ref-box,
+.actions-stack,
+.guide-wrap,
+.guide-card,
+.guide-steps-list {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  position: static !important;
+  transform: none !important;
+  touch-action: pan-y pinch-zoom !important;
+}
+
+.pass-card,
+.guide-card {
+  padding-bottom: 80px !important;
+}
+</style>
+</head>
+
+<body>
+  <div class="beach-backdrop"></div>
+
+  <div class="invite-stage">
+    <div class="top-glass-bar">
+      <span class="stage-plain-title">TEEN PARTY</span>
+      </div>
+
+    <main class="pass-wrap">
+      <section class="pass-card" aria-label="Pass Request Status">
+        <div class="status-row">
+          <span class="pass-kicker"></span>
+          <span class="status-chip" id="statusChip">PENDING PAYMENT</span>
+        </div>
+
+        <h1 class="pass-title" id="pageHeading">Pending Payment</h1>
+
+        <div class="ref-box">
+          <div class="ref-label">Pass Reference Code</div>
+          <div class="ref-value" id="refDisplay">DB-15122026-XXXX</div>
+        </div>
+
+        <div class="pay-instruction" id="payInstructionBox">
+          Send <strong id="payAmountText">20,000 TSH</strong> via <strong id="payChannelText">Airtel Money</strong> to <strong id="payReceiverText">0691307572</strong>, then keep your SMS Transaction ID for order <strong id="payRefText">DB-15122026-XXXX</strong>.
+        </div>
+
+                <div class="details-grid">
+          <div class="detail-line">
+            <span>Buyer Name</span>
+            <span id="buyerNameText">—</span>
+          </div>
+          <div class="detail-line">
+            <span>Phone / WhatsApp</span>
+            <span id="buyerPhoneText">—</span>
+          </div>
+          <div class="detail-line">
+            <span>Passes</span>
+            <span id="qtyText">1</span>
+          </div>
+          <div class="detail-line">
+            <span>Unit Rate</span>
+            <span id="unitRateText">20,000 TSH</span>
+          </div>
+          <div class="detail-line">
+            <span>Total Amount</span>
+            <span id="totalAmountText">20,000 TSH</span>
+          </div>
+          <div class="detail-line">
+            <span>Order Status</span>
+            <span id="orderStatusText">PENDING</span>
+          </div>
+        </div>
+
+        <div class="sync-msg" id="syncStatusText"></div>
+
+        <div class="actions-stack">
+          <button type="button" class="btn-pill btn-copy" id="saveSlipBtn">SAVE PAYMENT SLIP IMAGE</button>
+          <a href="agent-deposit.html" id="agentDepositGuideBtn" class="btn-role-primary btn-pill" style="text-decoration:none;">AGENT DEPOSIT GUIDE</a>
+          <button type="button" class="btn-pill btn-cancel" id="cancelPassBtn">Cancel Pass Request</button>
+          <a href="agent-reserve.html" class="btn-back-link">← Reserve Another Pass</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const SUPABASE_URL = "https://iehnsrwgnhkmhlraglcf.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9H_FDwbKNv8nzmwQNdnzmw_0WKuJAwB";
+
+      function formatTSH(amount) {
+        const n = Number(amount) || 0;
+        return n.toLocaleString("en-US") + " TSH";
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const refFromQuery = params.get("ref") || "";
+      let ref = refFromQuery;
+
+      if (!ref) {
+        try {
+          ref = localStorage.getItem("tp_latest_pass_ref") || "";
+        } catch (_e) {}
+      }
+
+      let storedOrder = {};
+      if (ref) {
+        try {
+          const raw = localStorage.getItem("tp_pass_order_" + ref);
+          if (raw) storedOrder = JSON.parse(raw) || {};
+        } catch (_e) {}
+      }
+
+      const order = {
+        reference_code: ref || storedOrder.reference_code || "DB-15122026-XXXX",
+        buyer_name: params.get("name") || storedOrder.buyer_name || "Guest",
+        buyer_phone: params.get("phone") || storedOrder.buyer_phone || "—",
+        channel: params.get("channel") || storedOrder.channel || "Airtel Money",
+        quantity: parseInt(params.get("qty") || storedOrder.quantity || "1", 10) || 1,
+        unit_price_tzs: parseInt(params.get("unit") || storedOrder.unit_price_tzs || "20000", 10) || 20000,
+        total_amount_tzs: parseInt(params.get("total") || storedOrder.total_amount_tzs || "20000", 10) || 20000,
+        receiver_number: params.get("receiver") || storedOrder.receiver_number || "0691307572",
+        status: storedOrder.status || "PENDING",
+        synced: params.get("synced") === "1" || Boolean(storedOrder.db_saved),
+        db_error: storedOrder.db_error || null
+      };
+
+      const MANUAL_GUIDES = {
+        "Airtel Money": {
+          shortcode: "*150*60#",
+          dialHref: "tel:*150*60%23",
+          steps: [
+            "Dial USSD. Dial *150*60# on your Airtel line.",
+            "Select Send Money. Choose option 1 (Send Money).",
+            "Choose Airtel Network. Select option 1 (Send to Airtel / Enter Phone Number).",
+            "Enter Details. Type 0691307572, then enter the amount in TZS.",
+            "Confirm. Verify the recipient's name (FURAHINI MDOE) and enter your Airtel Money PIN."
+          ]
+        },
+        "M-Pesa": {
+          shortcode: "*150*00#",
+          dialHref: "tel:*150*00%23",
+          steps: [
+            "Dial USSD. Dial *150*00# on your Vodacom line.",
+            "Select Send Money. Choose option 1 (Send Money).",
+            "Choose Other Networks. Select the option for Send to Other Networks (Mitandao Mingine).",
+            "Select Airtel Money. Choose Airtel Money from the network list.",
+            "Enter Details. Type 0691307572, then enter the amount in TZS.",
+            "Confirm. Verify the recipient's name (FURAHINI MDOE) on the screen and enter your M-Pesa PIN."
+          ]
+        },
+        "Mixx by Yas": {
+          shortcode: "*150*01#",
+          dialHref: "tel:*150*01%23",
+          steps: [
+            "Dial USSD. Dial *150*01# on your Yas line.",
+            "Select Send Money. Choose option 1 (Send Money).",
+            "Choose Other Networks. Select option 3 (To Other Networks).",
+            "Select Airtel Money. Pick Airtel Money from the list of operators.",
+            "Enter Details. Type 0691307572, then enter the amount in TZS.",
+            "Confirm. Check the recipient's name (FURAHINI MDOE) and fees, then enter your Mixx by Yas PIN to complete."
+          ]
+        },
+        "HaloPesa": {
+          shortcode: "*150*88#",
+          dialHref: "tel:*150*88%23",
+          steps: [
+            "Dial USSD. Dial *150*88# on your Halotel line.",
+            "Select Send Money. Choose option 1 (Send Money).",
+            "Choose Other Networks. Select option 2 (Send Money to Other Networks).",
+            "Select Airtel Money. Pick Airtel Money from the available networks.",
+            "Enter Details. Type 0691307572, then enter the amount in TZS.",
+            "Confirm. Confirm the recipient's registered name (FURAHINI MDOE) and enter your HaloPesa PIN."
+          ]
+        }
+      };
+      const DEFAULT_MANUAL_GUIDE = {
+        shortcode: "Your mobile money menu",
+        dialHref: null,
+        steps: [
+          "Open your mobile money menu for your chosen network.",
+          "Choose Send Money and Enter recipient {receiver} (Recipient Name: FURAHINI MDOE).",
+          "Enter the exact amount ({amount}) and include reference {ref}.",
+          "Confirm with your PIN and keep the transaction confirmation details."
+        ]
+      };
+
+                        function syncManualGuide() { /* Agent pass page intentionally omits manual/dial actions */ }
+
+      function renderOrder() {
+        const urlModeParam = new URLSearchParams(window.location.search).get("mode") || new URLSearchParams(window.location.search).get("way");
+      if (urlModeParam) {
+        order.mode = urlModeParam;
+        order.payment_mode = urlModeParam;
+      }
+      syncManualGuide();
+        const isCancelled = order.status === "CANCELLED";
+        const chip = document.getElementById("statusChip");
+        chip.textContent = isCancelled ? "CANCELLED" : "PENDING PAYMENT";
+        chip.classList.toggle("is-cancelled", isCancelled);
+
+        document.getElementById("pageHeading").textContent = isCancelled
+          ? "Pass Request Cancelled"
+          : "Pending Payment";
+
+        document.getElementById("refDisplay").textContent = order.reference_code;
+        document.getElementById("payAmountText").textContent = formatTSH(order.total_amount_tzs);
+        document.getElementById("payChannelText").textContent = order.channel;
+        document.getElementById("payReceiverText").textContent = order.receiver_number;
+        document.getElementById("payRefText").textContent = order.reference_code;
+
+        const payBox = document.getElementById("payInstructionBox");
+        payBox.style.display = isCancelled ? "none" : "block";
+
+        document.getElementById("buyerNameText").textContent = order.buyer_name;
+        document.getElementById("buyerPhoneText").textContent = order.buyer_phone;
+        document.getElementById("qtyText").textContent = String(order.quantity) + " pass(es)";
+        document.getElementById("unitRateText").textContent = formatTSH(order.unit_price_tzs);
+        document.getElementById("totalAmountText").textContent = formatTSH(order.total_amount_tzs);
+        document.getElementById("orderStatusText").textContent = order.status;
+
+          const guideBtn = document.getElementById("agentDepositGuideBtn");
+          if (guideBtn) {
+            const guideParams = new URLSearchParams({
+              ref: String(order.reference_code || ""),
+              total: String(order.total_amount_tzs || ""),
+              qty: String(order.quantity || ""),
+              channel: String(order.channel || "Airtel Money"),
+              receiver: String(order.receiver_number || "0691307572")
+            });
+            guideBtn.href = "agent-deposit.html?" + guideParams.toString();
+          }
+
+        const cancelBtn = document.getElementById("cancelPassBtn");
+        cancelBtn.disabled = isCancelled;
+        cancelBtn.textContent = isCancelled ? "Pass Request Cancelled" : "Cancel Pass Request";
+      }
+
+      renderOrder();
+
+      const syncEl = document.getElementById("syncStatusText");
+      syncEl.textContent = order.synced
+        ? "Synced with order queue (Status: " + order.status + ")."
+        : "Local pass slip active" + (order.db_error ? " (DB note: " + order.db_error + ")" : ".");
+
+      function buildCopySummary() {
+        return [
+          "Teen Party · Dynasty Beach Pass (15 Dec 2026)",
+          "Reference: " + order.reference_code,
+          "Name: " + order.buyer_name,
+          "Phone: " + order.buyer_phone,
+          "Passes: " + order.quantity,
+          "Total Due: " + formatTSH(order.total_amount_tzs),
+          "Pay To: " + order.receiver_number + " (" + order.channel + ")",
+          "Status: " + order.status
+        ].join("\n");
+      }
+
+            function downloadRealPaymentSlip(btnEl) {
+        const refCode = (order && order.reference_code) || "PENDING-REF";
+        const buyerName = (order && order.buyer_name) || "—";
+        const buyerPhone = (order && order.buyer_phone) || "—";
+        const qty = (order && order.quantity) || 1;
+        const totalTxt = formatTSH((order && order.total_amount_tzs) || 20000);
+        const payTo = ((order && order.receiver_number) || "0691307572") + " (" + ((order && order.channel) || "FURAHINI MDOE") + ")";
+        const st = (order && order.status) || "PENDING";
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 920;
+        canvas.height = 560;
+        const ctx = canvas.getContext("2d");
+
+        const bg = ctx.createLinearGradient(0, 0, 920, 560);
+        bg.addColorStop(0, "#170f0b");
+        bg.addColorStop(1, "#361e12");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = "rgba(246, 178, 107, 0.7)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(26, 26, canvas.width - 52, canvas.height - 52);
+
+        ctx.fillStyle = "#f6b26b";
+        ctx.font = "bold 22px monospace";
+        ctx.fillText("DYNASTY BEACH PASS · PAYMENT SLIP", 58, 82);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 34px sans-serif";
+        ctx.fillText("REF: " + refCode, 58, 134);
+
+        const lines = [
+          "Buyer Name : " + buyerName,
+          "Phone      : " + buyerPhone,
+          "Passes     : " + qty,
+          "Total Due  : " + totalTxt,
+          "Pay To     : " + payTo,
+          "Status     : " + st
+        ];
+        ctx.fillStyle = "#f5dec3";
+        ctx.font = "24px monospace";
+        lines.forEach((line, i) => {
+          ctx.fillText(line, 58, 200 + i * 44);
+        });
+
+        ctx.fillStyle = "#ffd699";
+        ctx.font = "18px sans-serif";
+        ctx.fillText("Saved: " + new Date().toLocaleString() + " · Upload this image in Upload Verification", 58, 504);
+
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const fileName = "payment-slip-" + refCode.replace(/[^a-zA-Z0-9_-]/g, "") + ".png";
+
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+          if (btnEl) {
+            const orig = btnEl.textContent;
+            btnEl.textContent = "Slip Saved!";
+            setTimeout(() => { btnEl.textContent = orig; }, 1800);
+          }
+        }, "image/png");
+      }
+
+      document.getElementById("saveSlipBtn").addEventListener("click", function () {
+        downloadRealPaymentSlip(this);
+      });
+document.getElementById("cancelPassBtn").addEventListener("click", async function () {
+        if (order.status === "CANCELLED") return;
+        const confirmed = window.confirm(
+          "Cancel pass request " + order.reference_code + " (" + formatTSH(order.total_amount_tzs) + ")?"
+        );
+        if (!confirmed) return;
+
+        const btn = this;
+        btn.disabled = true;
+        btn.textContent = "Cancelling...";
+
+        const cancelTimestamp = new Date().toISOString();
+        let dbUpdated = false;
+        let dbMessage = "";
+
+        try {
+          const url = SUPABASE_URL + "/rest/v1/rpc/cancel_pass_request";
+
+          const res = await fetch(url, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_PUBLISHABLE_KEY,
+              "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
+            },
+            body: JSON.stringify({
+              p_reference_code: order.reference_code,
+              p_buyer_phone: order.buyer_phone
+            })
+          });
+
+          const rawBody = await res.text();
+          if (res.ok) {
+            const didCancel = rawBody.trim() === "true";
+            if (didCancel) {
+              dbUpdated = true;
+            } else {
+              dbMessage = "No matching PENDING row found in DB for " + order.reference_code;
+            }
+          } else {
+            dbMessage = "HTTP " + res.status + ": " + (rawBody || res.statusText);
+          }
+        } catch (err) {
+          dbMessage = err && err.message ? err.message : "Network error";
+        }
+
+        order.status = "CANCELLED";
+        order.cancelled_at = cancelTimestamp;
+
+        try {
+          localStorage.setItem("tp_pass_order_" + order.reference_code, JSON.stringify(order));
+        } catch (_e) {}
+
+        renderOrder();
+
+        if (dbUpdated) {
+          syncEl.textContent = "Cancelled in database (Status: CANCELLED).";
+        } else {
+          syncEl.textContent =
+            "Not updated in DB (" + (dbMessage || "check anon UPDATE grant & RLS policy") + "). Marked CANCELLED locally.";
+        }
+      });
+    })();
+  </script>
+<script id="agentFlowBackEnforcer">
+  (function () {
+    var rawQs = window.location.search || "";
+    var cleanQs = rawQs.replace(/^\?/, "");
+    var targetHref = "agent-reserve.html" + (cleanQs ? "?" + cleanQs : "");
+
+    var selectors = [
+      "#flowBackLink",
+      "#agentTopBackLink",
+      "#topBackLink",
+      ".flow-back-link",
+      ".btn-back-link"
+    ];
+
+    selectors.forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el) {
+        if (el.tagName === "A") {
+          el.setAttribute("href", targetHref);
+        }
+        el.addEventListener("click", function (ev) {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+          ev.preventDefault();
+          window.location.href = targetHref;
+        });
+      });
+    });
+  })();
+</script>
+<script id="fastPageLoadHelper">
+(function () {
+  var prefetched = Object.create(null);
+
+  function addDnsPrefetch(originUrl) {
+    try {
+      var u = new URL(originUrl, window.location.href);
+      var key = u.origin;
+      if (!key || document.querySelector('link[rel="dns-prefetch"][href="' + key + '"]')) return;
+      var link = document.createElement("link");
+      link.rel = "dns-prefetch";
+      link.href = key;
+      document.head.appendChild(link);
+    } catch (_e) {}
+  }
+
+  function prefetchLocalPage(anchor) {
+    if (!anchor || !anchor.href) return;
+    if (anchor.hasAttribute("download") || (anchor.target && anchor.target !== "_self")) return;
+    var url;
+    try {
+      url = new URL(anchor.href, window.location.href);
+    } catch (_e) {
+      return;
+    }
+    if (url.origin !== window.location.origin) return;
+    if (!/\.html$/i.test(url.pathname)) return;
+    var key = url.pathname + url.search;
+    if (prefetched[key]) return;
+    prefetched[key] = true;
+
+    var link = document.createElement("link");
+    link.rel = "prefetch";
+    link.href = url.href;
+    link.as = "document";
+    document.head.appendChild(link);
+  }
+
+  function tuneMediaElements() {
+    var imgs = document.querySelectorAll("img:not([decoding])");
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].setAttribute("decoding", "async");
+    }
+    var vids = document.querySelectorAll("video:not([preload])");
+    for (var j = 0; j < vids.length; j++) {
+      vids[j].setAttribute("preload", "metadata");
+    }
+  }
+
+  function onReady() {
+    addDnsPrefetch("https://fonts.googleapis.com");
+    addDnsPrefetch("https://fonts.gstatic.com");
+    tuneMediaElements();
+
+    document.addEventListener("pointerover", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (a) prefetchLocalPage(a);
+    }, { passive: true });
+
+    document.addEventListener("touchstart", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (a) prefetchLocalPage(a);
+    }, { passive: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", onReady);
+  } else {
+    onReady();
+  }
+})();
+</script>
+<script id="tpSessionWarmHelper">
+(function () {
+  var warmed = Object.create(null);
+  function warmLink(href) {
+    if (!href || warmed[href]) return;
+    warmed[href] = true;
+    try {
+      fetch(href, { credentials: "same-origin", cache: "force-cache" }).catch(function () {});
+    } catch (_e) {}
+  }
+  function bindWarmup() {
+    document.addEventListener("pointerenter", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href$=".html"], a[href*=".html?"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, window.location.href);
+        if (u.origin === window.location.origin) warmLink(u.href);
+      } catch (_e) {}
+    }, { capture: true, passive: true });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindWarmup);
+  } else {
+    bindWarmup();
+  }
+})();
+</script>
+<style id="upDownFingerScrollStyle">
+html {
+  scroll-behavior: auto !important;
+}
+
+html,
+body,
+.invite-stage,
+.page-view,
+.pass-wrap,
+.pass-shell,
+.pass-card,
+.details-box,
+.ref-box,
+.actions-stack,
+.guide-wrap,
+.guide-card,
+.guide-steps-list {
+  touch-action: pan-y !important;
+}
+</style>
+<script id="upDownFingerScrollScript">
+(function () {
+  var dragging = false;
+  var lastY = 0;
+  var startY = 0;
+  var lastTime = 0;
+  var velocityY = 0;
+  var rafId = null;
+  var suppressClickUntil = 0;
+
+  function isInteractiveTarget(el) {
+    while (el && el !== document) {
+      if (el.tagName && /^(A|BUTTON|INPUT|SELECT|TEXTAREA|LABEL)$/i.test(el.tagName)) {
+        return true;
+      }
+      el = el.parentElement;
+    }
+    return false;
+  }
+
+  function getMaxScrollY() {
+    var doc = document.documentElement;
+    var body = document.body;
+    var scrollH = Math.max(doc ? doc.scrollHeight : 0, body ? body.scrollHeight : 0);
+    var clientH = window.innerHeight || (doc ? doc.clientHeight : 0) || 0;
+    return Math.max(0, scrollH - clientH);
+  }
+
+  function stopMomentum() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function stepMomentum() {
+    if (Math.abs(velocityY) < 0.25) {
+      velocityY = 0;
+      rafId = null;
+      return;
+    }
+    var curY = window.scrollY || window.pageYOffset || 0;
+    var maxY = getMaxScrollY();
+    var nextY = Math.max(0, Math.min(maxY, curY + velocityY));
+
+    if (nextY === 0 || nextY === maxY) {
+      window.scrollTo(0, nextY);
+      velocityY = 0;
+      rafId = null;
+      return;
+    }
+
+    window.scrollTo(0, nextY);
+    velocityY *= 0.93;
+    rafId = requestAnimationFrame(stepMomentum);
+  }
+
+  document.addEventListener("touchstart", function (e) {
+    stopMomentum();
+    velocityY = 0;
+    if (!e.touches || e.touches.length !== 1) {
+      dragging = false;
+      return;
+    }
+    dragging = true;
+    startY = lastY = e.touches[0].clientY;
+    lastTime = performance.now();
+  }, { passive: true, capture: true });
+
+  document.addEventListener("touchmove", function (e) {
+    if (!dragging || !e.touches || e.touches.length !== 1) return;
+    var now = performance.now();
+    var y = e.touches[0].clientY;
+    var dy = lastY - y;
+    var dt = Math.max(8, now - lastTime);
+
+    lastY = y;
+    lastTime = now;
+
+    if (Math.abs(y - startY) > 8) {
+      suppressClickUntil = Date.now() + 300;
+    }
+
+    var instantVel = (dy / dt) * 16;
+    velocityY = velocityY * 0.55 + instantVel * 0.45;
+
+    var curY = window.scrollY || window.pageYOffset || 0;
+    var nextY = Math.max(0, Math.min(getMaxScrollY(), curY + dy));
+    window.scrollTo(0, nextY);
+
+    if (e.cancelable && !isInteractiveTarget(e.target)) {
+      e.preventDefault();
+    }
+  }, { passive: false, capture: true });
+
+  function finishTouch() {
+    if (!dragging) return;
+    dragging = false;
+    if (Math.abs(velocityY) > 0.8) {
+      stopMomentum();
+      rafId = requestAnimationFrame(stepMomentum);
+    }
+  }
+
+  document.addEventListener("touchend", finishTouch, { passive: true, capture: true });
+  document.addEventListener("touchcancel", finishTouch, { passive: true, capture: true });
+
+  document.addEventListener("click", function (e) {
+    if (Date.now() < suppressClickUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+})();
+</script>
+</body>
+
+</html>
+
+
+
+
+
